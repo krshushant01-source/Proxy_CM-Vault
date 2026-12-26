@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proxy CM Vault</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',sans-serif;background:radial-gradient(circle at top,#3d0812 0%,#090406 50%,#030305 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:14px 6%;background:rgba(12,5,8,.92);border-bottom:1px solid #ef444466;gap:12px;position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);box-shadow:0 4px 25px rgba(0,0,0,.6)}
+.brand,.nav,.up{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pfp{width:60px;height:60px;border-radius:50%;border:2px solid #ef4444;box-shadow:0 0 20px #ef444499;object-fit:cover;transition:.25s}
+.pfp.adm{cursor:pointer;border-color:#f59e0b;box-shadow:0 0 24px #f59e0b}
+h1{margin:0;font-size:1.5rem;font-weight:800;background:linear-gradient(90deg,#fff,#fca5a5,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.4px}
+.sub{font-size:.78rem;color:#a1a1aa;letter-spacing:.3px}
+.perm-badge{background:#1c1106;border:1px solid #f59e0b66;color:#fbbf24;padding:7px 13px;border-radius:8px;font-size:.82rem;font-weight:400;letter-spacing:.3px}
+.srch{padding:10px 15px;border-radius:10px;border:1px solid #ef444477;background:#1a0b10;color:#fff;outline:none;min-width:200px;transition:.2s}
+.srch:focus{border-color:#ef4444;box-shadow:0 0 14px #ef444466}
+.acc-wrap{position:relative}
+.abtn{background:#1c0d12;color:#fca5a5;border:1px solid #ef444477;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;transition:.2s}
+.abtn:hover{background:#2d0e17}
+.abtn.on{background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;border-color:#f59e0b;box-shadow:0 0 15px #f59e0b66}
+.acc-menu{display:none;position:absolute;right:0;top:48px;background:#16090d;border:1px solid #ef4444;border-radius:12px;min-width:210px;z-index:60;overflow:hidden;box-shadow:0 12px 30px #000}
+.acc-menu.show{display:block}
+.acc-menu button{display:block;width:100%;text-align:left;background:none;color:#fff;padding:11px 15px;border-radius:0;font-size:.86rem;border-bottom:1px solid #ef444422}
+.acc-menu button:last-child{border-bottom:none;color:#f87171}
+.acc-menu button:hover{background:#3b0710}
+main{flex:1;max-width:1220px;width:92%;margin:24px auto}
+.hero{background:linear-gradient(120deg,#220a11,#11070a);border:1px solid #ef444455;border-radius:16px;padding:16px 20px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.hero h2{margin:0;font-size:1.08rem;color:#fca5a5}
+.hero p{margin:4px 0 0;font-size:.83rem;color:#a1a1aa}
+.box{background:#11070a;border:1px solid #ef444466;border-radius:16px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+.yt{display:inline-flex;align-items:center;gap:9px;background:#1b0b10;border:1px solid #ef444477;color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:700;font-size:.92rem;transition:.2s}
+.yt:hover{background:#2f0d16;border-color:#ef4444;transform:translateY(-2px);box-shadow:0 6px 18px #ef444444}
+.ytb{background:#f00;color:#fff;font-size:.74rem;font-weight:900;padding:3px 7px;border-radius:5px}
+button{padding:10px 16px;border-radius:10px;border:none;font-weight:700;cursor:pointer;transition:.2s}
+.pick{background:#241016;color:#fca5a5;border:1px dashed #ef4444}
+.pick:hover{background:#33121c}
+.save{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;box-shadow:0 4px 16px #ef444466}
+.save:hover{transform:translateY(-1px);box-shadow:0 6px 20px #ef444488}
+.msg{width:100%;color:#f87171;font-size:.85rem;font-weight:600}
+.grid{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:#11070a;border:1px solid #ef444444;border-radius:16px;position:relative;transition:.25s;box-shadow:0 10px 25px rgba(0,0,0,.5)}
+.card:hover{transform:translateY(-5px);border-color:#ef4444aa;box-shadow:0 14px 30px rgba(239,68,68,.2)}
+.card.gold{border:2px solid #f59e0b;box-shadow:0 0 24px #f59e0b55}
+.gbadge{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;font-size:.7rem;font-weight:900;padding:4px 9px;border-radius:7px;box-shadow:0 3px 10px #000;z-index:2;pointer-events:none}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px 14px 0 0;display:block;cursor:pointer}
+.info{padding:13px}
+.title{font-weight:700;font-size:1rem;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.by{font-size:.75rem;color:#a1a1aa;margin-bottom:8px}
+.by.adm-by{color:#fbbf24;font-weight:400}
+.social{display:flex;gap:10px;margin-bottom:10px;font-size:.8rem;color:#fca5a5}
+.social span{cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:7px;background:#1c0d12;border:1px solid #ef444433;transition:.2s}
+.social span:hover{background:#2d0e17;border-color:#ef4444}
+.social span.liked{background:#3b0710;border-color:#ef4444;color:#fff}
+.row{display:flex;gap:8px}
+.dl{flex:1;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;padding:8px;font-size:.83rem}
+.ed{background:#241016;color:#fca5a5;border:1px solid #ef444455;padding:8px 12px;font-size:.83rem}
+.menu{display:none;position:absolute;right:12px;bottom:50px;background:#1a0b10;border:1px solid #ef4444;border-radius:10px;z-index:30;overflow:hidden;min-width:130px;box-shadow:0 12px 28px #000}
+.menu.show{display:block}
+.menu button{display:block;width:100%;text-align:left;background:none;color:#fff;padding:9px 14px;border-radius:0;font-size:.83rem;border-bottom:1px solid #ef444422}
+.menu button:hover{background:#3b0710}
+.prof-card{background:linear-gradient(135deg,#1d090f,#11070a);border:1px solid #ef444466;border-radius:18px;padding:22px;margin-bottom:20px;box-shadow:0 12px 35px rgba(0,0,0,.6)}
+.prof-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #ef444433;padding-bottom:16px;margin-bottom:16px}
+.prof-user{display:flex;align-items:center;gap:14px}
+.prof-av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#ef4444,#7f1d1d);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;border:2px solid #fca5a5;box-shadow:0 0 18px #ef444466}
+.prof-av.gold-av{background:linear-gradient(135deg,#f59e0b,#b45309);color:#000;border-color:#fde68a;box-shadow:0 0 20px #f59e0b77}
+.mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(7px);z-index:99;align-items:center;justify-content:center;padding:16px}
+.mbg.open{display:flex}
+.modal{background:#11070a;border:1px solid #ef444488;border-radius:18px;padding:24px;max-width:360px;width:100%;box-shadow:0 20px 50px #000}
+.modal.wide{max-width:680px;max-height:88vh;overflow-y:auto;border-color:#f59e0b}
+.modal h3{margin:0 0 14px;color:#f87171;font-size:1.2rem}
+.modal input[type=text],.modal input[type=password]{width:100%;padding:11px;margin-bottom:10px;border-radius:9px;border:1px solid #ef444455;background:#1c0d12;color:#fff;outline:none}
+.mbtns{display:flex;gap:8px;margin-top:6px}
+.mbtns button{flex:1}
+.pv-box{background:#11070a;border:1px solid #ef444477;border-radius:18px;max-width:920px;width:100%;max-height:90vh;display:grid;grid-template-columns:1.25fr 1fr;overflow:hidden;box-shadow:0 25px 60px #000}
+.pv-img-wrap{background:#050304;display:flex;align-items:center;justify-content:center;max-height:90vh;overflow:hidden}
+.pv-img-wrap img{max-width:100%;max-height:90vh;object-fit:contain;display:block}
+.pv-side{padding:18px;display:flex;flex-direction:column;max-height:90vh;border-left:1px solid #ef444433}
+.pv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid #ef444433;padding-bottom:12px}
+.pv-acts{display:flex;gap:8px;margin:12px 0}
+.pv-acts button{flex:1;padding:9px;font-size:.85rem}
+.cmt-list{flex:1;overflow-y:auto;background:#0b0406;border:1px solid #ef444433;border-radius:10px;padding:10px;margin-bottom:10px;min-height:140px}
+.cmt-item{padding:7px 6px;border-bottom:1px solid #ef444422;font-size:.82rem;display:flex;justify-content:space-between;gap:8px}
+.cmt-form{display:flex;gap:8px}
+.cmt-form input{flex:1;padding:9px 12px;border-radius:9px;border:1px solid #ef444455;background:#1c0d12;color:#fff;outline:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.scard{background:#1a0b10;border:1px solid #f59e0b55;border-radius:12px;padding:12px;text-align:center}
+.snum{font-size:1.35rem;font-weight:800;color:#f59e0b}
+.slbl{font-size:.72rem;color:#a1a1aa;margin-top:3px}
+.passbox{background:#1a0b10;border:1px solid #f59e0b55;border-radius:12px;padding:12px;margin-bottom:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.passbox input{flex:1;margin:0;min-width:160px;padding:9px 12px}
+.loghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap}
+.logbox{background:#0b0406;border:1px solid #ef444444;border-radius:10px;padding:10px;max-height:190px;overflow-y:auto;font-size:.8rem;margin-bottom:8px}
+.logitem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid #ef444422;color:#e4e4e7}
+.logleft{display:flex;align-items:center;gap:8px}
+.logchk{accent-color:#ef4444;width:15px;height:15px;cursor:pointer}
+.logfoot{display:flex;justify-content:flex-end;gap:8px;margin-bottom:14px}
+.uitem{display:flex;justify-content:space-between;align-items:center;padding:8px 6px;border-bottom:1px solid #ef444422;font-size:.83rem;gap:8px;flex-wrap:wrap}
+.ubtns{display:flex;gap:6px}
+@media(max-width:720px){.pv-box{grid-template-columns:1fr;overflow-y:auto}.pv-img-wrap img{max-height:48vh}.pv-side{border-left:none;border-top:1px solid #ef444433}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+footer{text-align:center;padding:15px;border-top:1px solid #ef444444;color:#a1a1aa;font-size:.82rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img id="pfp" class="pfp" src="ChatGPT Image Dec 8, 2025, 04_24_23 PM - Copy.png" alt="ProXy CM"><input type="file" id="pfpIn" accept="image/*" hidden><div><h1>Proxy CM Vault</h1><div class="sub">Official HD Anime Vault</div></div></div>
+  <div class="nav">
+    <span class="perm-badge">★ Permanent Admin ProXy CM</span>
+    <input type="text" id="srch" class="srch" placeholder="Search Picture...">
+    <div class="acc-wrap">
+      <button type="button" class="abtn" id="accBtn">Login / Sign Up</button>
+      <div class="acc-menu" id="accMenu"></div>
+    </div>
+  </div>
+</header>
+<main>
+  <div id="homeView">
+    <div class="hero">
+      <div><h2>Upload &amp; Download in Original HD</h2><p>Click any picture for full HD preview, like &amp; comment, or download in crystal-clear HD!</p></div>
+    </div>
+    <div class="box"><a id="yt" class="yt" target="_blank" rel="noopener"><span class="ytb">▶ YT</span><span>ProXy CM</span><span style="color:#fca5a5;font-size:.82rem">• Go &amp; Subscribe</span></a><div class="up" id="upArea"></div><div class="msg" id="msg"></div></div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div id="profView" style="display:none">
+    <div class="prof-card">
+      <div class="prof-top">
+        <div class="prof-user">
+          <div class="prof-av" id="profAv">U</div>
+          <div>
+            <h2 id="profName" style="margin:0;font-size:1.35rem;color:#fff">User</h2>
+            <div id="profRole" style="font-size:.82rem;color:#fbbf24;margin-top:3px">Member</div>
+          </div>
+        </div>
+        <button type="button" class="pick" id="backHomeBtn">← Back to Main Vault</button>
+      </div>
+      <div class="stats" id="profStats"></div>
+    </div>
+    <h3 style="margin:0 0 6px;color:#fca5a5;font-size:1.05rem">My Uploaded Pictures</h3>
+    <div class="grid" id="profGrid"></div>
+  </div>
+</main>
+<div class="mbg" id="mbg"><div class="modal"><h3>Account Login / Register</h3><input type="text" id="uIn" placeholder="Username (e.g. ProXy CM)"><input type="password" id="pIn" placeholder="Password"><div id="mErr" style="color:#f87171;font-size:.8rem;margin-bottom:8px"></div><div class="mbtns"><button type="button" class="save" id="logBtn">Login</button><button type="button" class="pick" id="regBtn">Create Account</button></div><button type="button" id="clsM" style="width:100%;margin-top:8px;background:#1c0d12;color:#a1a1aa">Close</button></div></div>
+<div class="mbg" id="admBg"><div class="modal wide"><h3 style="color:#f59e0b">★ Admin Control Panel &amp; Live Logs</h3><div class="stats" id="statGrid"></div><div id="passArea"></div><div style="font-weight:700;font-size:.88rem;color:#fca5a5;margin-bottom:6px">All Accounts &amp; Admins Control</div><div class="logbox" id="uList" style="margin-bottom:14px"></div><div class="loghead"><span style="font-weight:700;font-size:.88rem;color:#fca5a5">Recent Activity &amp; Changes</span><button type="button" id="delSelBtn" style="display:none;background:#78350f;color:#fde68a;padding:4px 10px;font-size:.74rem;border:1px solid #f59e0b66">🗑️ Delete Selected</button></div><div class="logbox" id="lList"></div><div class="logfoot"><button type="button" id="clrLogsBtn" style="background:#3b0710;color:#fca5a5;padding:6px 13px;font-size:.78rem;border:1px solid #ef444466">🗑️ Delete All</button></div><button type="button" id="clsAdm" class="save" style="width:100%">Close Dashboard</button></div></div>
+<div class="mbg" id="pvBg"><div class="pv-box"><div class="pv-img-wrap"><img id="pvImg" src="" alt="Preview"></div><div class="pv-side"><div class="pv-head"><div><h3 id="pvTitle" style="margin:0;color:#fff;font-size:1.1rem"></h3><div id="pvBy" class="by" style="margin:4px 0 0"></div></div><button type="button" id="clsPv" style="background:#241016;color:#fca5a5;padding:6px 11px">✕</button></div><div class="pv-acts"><button type="button" id="pvLikeBtn" class="pick">❤️ Like (0)</button><button type="button" id="pvDlBtn" class="save">Download HD</button></div><div style="font-size:.82rem;font-weight:700;color:#fca5a5;margin-bottom:6px">Comments</div><div class="cmt-list" id="cmtList"></div><div class="cmt-form"><input type="text" id="cmtIn" placeholder="Write a comment..."><button type="button" id="cmtSend" class="save" style="padding:9px 14px">Post</button></div></div></div></div>
+<footer>&copy; 2026 <strong style="color:#f87171">Proxy CM Vault</strong>. All Rights Reserved.</footer>
+<script>
+const YT = ["https://youtube.com", "channel", "UCAWbfGdYDzVenXISXRPfbKw"].join("/");
+const DB = ["https://", "proxy-cm-a6b8d-default-rtdb", ".firebaseio.com"].join("");
+const $ = i => document.getElementById(i);
+$("yt").href = YT;
+
+let user = JSON.parse(localStorage.getItem("pcm_user") || "null");
+let likedMap = JSON.parse(localStorage.getItem("pcm_likes") || "{}");
+let pics = [], admPass = "Kismat.!.", masterPass = "Kismat.!.", adminMap = { proxy_cm: true }, activeKey = null, inProfile = false;
+const isAdm = () => !!(user && user.isAdmin);
+const isMaster = () => !!(user && keyOf(user.name) === "proxy_cm");
+const keyOf = u => (u || "").trim().toLowerCase().replace(/[^a-z0-9_]/g, "_");
+
+async function addLog(act, det) {
+  const t = new Date().toLocaleString("en-IN", { hour12: true, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+  await fetch(DB + "/logs.json", { method: "POST", body: JSON.stringify({ act, by: user ? user.name : "Guest", det, t }) }).catch(() => {});
+}
+
+async function bumpStat(k) {
+  const v = (await (await fetch(DB + "/stats/" + k + ".json")).json()) || 0;
+  await fetch(DB + "/stats/" + k + ".json", { method: "PUT", body: JSON.stringify(v + 1) }).catch(() => {});
+}
+
+async function getPasses() {
+  const s = await (await fetch(DB + "/settings.json")).json().catch(() => null);
+  if (s && s.admPass) admPass = s.admPass;
+  if (s && s.masterPass) masterPass = s.masterPass;
+}
+
+function showView(prof) {
+  inProfile = !!(prof && user);
+  $("homeView").style.display = inProfile ? "none" : "block";
+  $("profView").style.display = inProfile ? "block" : "none";
+  if (inProfile) renderProfile();
+}
+
+function syncUI() {
+  $("accMenu").classList.remove("show");
+  if (user) {
+    $("accBtn").textContent = (user.isAdmin ? "★ " : "👤 ") + user.name + " ▾";
+    $("accBtn").classList.toggle("on", !!user.isAdmin);
+    $("pfp").classList.toggle("adm", !!user.isAdmin);
+    let mHtml = '<button type="button" id="profOpt">👤 My Profile</button>';
+    if (user.isAdmin) {
+      mHtml += '<button type="button" id="dashOpt" style="color:#f59e0b">📊 Admin Panel</button>';
+      if (!isMaster()) mHtml += '<button type="button" id="unAdmOpt" style="color:#f59e0b">🔓 Logout with Admin</button>';
+    } else mHtml += '<button type="button" id="admOpt" style="color:#f59e0b">★ Admin</button>';
+    mHtml += '<button type="button" id="outOpt">Logout</button>';
+    $("accMenu").innerHTML = mHtml;
+
+    $("profOpt").onclick = () => { $("accMenu").classList.remove("show"); showView(true); };
+    if ($("dashOpt")) $("dashOpt").onclick = openDash;
+    if ($("admOpt")) $("admOpt").onclick = async () => {
+      $("accMenu").classList.remove("show"); await getPasses();
+      if (prompt("Enter Admin Password:") === admPass) {
+        user.isAdmin = true; localStorage.setItem("pcm_user", JSON.stringify(user));
+        await fetch(DB + "/users/" + keyOf(user.name) + "/isAdmin.json", { method: "PUT", body: "true" });
+        await addLog("Admin Linked", user.name + " became Admin via password");
+        $("msg").textContent = "Admin mode linked to " + user.name + "!"; load();
+      } else alert("Wrong Admin Password!");
+    };
+    if ($("unAdmOpt")) $("unAdmOpt").onclick = async () => {
+      $("accMenu").classList.remove("show"); user.isAdmin = false; localStorage.setItem("pcm_user", JSON.stringify(user));
+      await fetch(DB + "/users/" + keyOf(user.name) + "/isAdmin.json", { method: "PUT", body: "false" });
+      await addLog("Admin Unlinked", user.name + " left Admin mode");
+      $("msg").textContent = "Admin unlinked! Logged in as normal user."; load();
+    };
+    $("outOpt").onclick = () => { user = null; localStorage.removeItem("pcm_user"); $("msg").textContent = "Logged out!"; showView(false); syncUI(); draw(); };
+    $("upArea").innerHTML = '<button type="button" class="pick" id="pick">Select Photo</button><input type="file" id="fin" accept="image/*" hidden><button type="button" class="save" id="save">OK / Save Photo</button>';
+    $("pick").onclick = () => $("fin").click();
+    $("fin").onchange = function() { const f = this.files.item(0); if (f) $("pick").textContent = "Selected: " + f.name; };
+    $("save").onclick = uploadPic;
+  } else {
+    showView(false);
+    $("accBtn").textContent = "Login / Sign Up"; $("accBtn").classList.remove("on"); $("pfp").classList.remove("adm"); $("accMenu").innerHTML = "";
+    $("upArea").innerHTML = '<button type="button" class="save" id="needAcc">🔒 Login / Create Account to Upload</button>';
+    $("needAcc").onclick = () => { $("mErr").textContent = ""; $("mbg").classList.add("open"); };
+  }
+}
+function renderProfile() {
+  if (!user) return;
+  const uk = keyOf(user.name);
+  const myPics = pics.filter(x => keyOf(x.it.author || "proxy_cm") === uk);
+  let totalLikes = 0, totalCmts = 0;
+  myPics.forEach(x => {
+    totalLikes += (x.it.likes || 0);
+    totalCmts += x.it.comments ? Object.keys(x.it.comments).length : 0;
+  });
+  const roleLabel = isMaster() ? "★ Permanent Admin (Owner)" : (isAdm() ? "★ Admin" : "👤 Vault Member");
+  $("profAv").textContent = user.name.charAt(0).toUpperCase();
+  $("profAv").className = "prof-av" + (isAdm() ? " gold-av" : "");
+  $("profName").textContent = user.name;
+  $("profRole").textContent = roleLabel;
+  $("profRole").style.color = isAdm() ? "#fbbf24" : "#fca5a5";
+  $("profStats").innerHTML = `<div class="scard"><div class="snum">${myPics.length}</div><div class="slbl">My Posts</div></div><div class="scard"><div class="snum">${totalLikes}</div><div class="slbl">Likes Received</div></div><div class="scard"><div class="snum">${totalCmts}</div><div class="slbl">Comments Received</div></div><div class="scard"><div class="snum">${isAdm() ? "ADMIN" : "USER"}</div><div class="slbl">Account Role</div></div>`;
+  renderCards(myPics, $("profGrid"), "You haven't uploaded any pictures yet!");
+}
+
+function updateSelBtn() {
+  const cnt = document.querySelectorAll(".logchk:checked").length;
+  $("delSelBtn").style.display = cnt ? "inline-block" : "none";
+  $("delSelBtn").textContent = "🗑️ Delete Selected (" + cnt + ")";
+}
+
+async function openDash() {
+  $("accMenu").classList.remove("show"); $("admBg").classList.add("open");
+  $("delSelBtn").style.display = "none";
+  $("statGrid").innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#a1a1aa">Loading stats...</div>';
+  await getPasses();
+  const [uObj, stObj, lgObj] = await Promise.all([fetch(DB + "/users.json").then(r => r.json()), fetch(DB + "/stats.json").then(r => r.json()), fetch(DB + "/logs.json").then(r => r.json())]);
+  const users = uObj ? Object.entries(uObj) : [], admCount = users.filter(([, u]) => u.isAdmin).length;
+  const upCnt = Math.max((stObj && stObj.uploads) || 0, pics.length), delCnt = (stObj && stObj.deletes) || 0;
+  $("statGrid").innerHTML = `<div class="scard"><div class="snum">${users.length}</div><div class="slbl">Total Accounts</div></div><div class="scard"><div class="snum">${admCount}</div><div class="slbl">Active Admins</div></div><div class="scard"><div class="snum">${upCnt}</div><div class="slbl">Total Uploaded</div></div><div class="scard"><div class="snum">${delCnt}</div><div class="slbl">Deleted Photos</div></div>`;
+  $("passArea").innerHTML = isMaster() ? `<div class="passbox"><span style="color:#f59e0b;font-weight:700;font-size:.82rem">🔑 Admin Password:</span><input type="text" id="newAdmP" value="${admPass}" placeholder="New Admin Password"><button type="button" class="save" id="svAdmP" style="padding:8px 14px;font-size:.8rem">Update</button></div>` : "";
+  if ($("svAdmP")) $("svAdmP").onclick = async () => {
+    const np = $("newAdmP").value.trim(); if (np.length < 3) { alert("Min 3 characters!"); return; }
+    admPass = np; await fetch(DB + "/settings/admPass.json", { method: "PUT", body: JSON.stringify(np) });
+    await addLog("Password Changed", "Permanent Admin updated Admin Password"); alert("Admin Password Updated!");
+  };
+  $("uList").innerHTML = users.length ? users.map(([k, u]) => {
+    const isOwn = k === "proxy_cm"; let acts = "";
+    if (isMaster() && !isOwn) {
+      acts += u.isAdmin ? `<button type="button" onclick="setAdm('${k}','${u.name}',false)" style="background:#78350f;color:#fde68a;padding:4px 8px;font-size:.73rem">Remove Admin</button>` : `<button type="button" onclick="setAdm('${k}','${u.name}',true)" style="background:#065f46;color:#a7f3d0;padding:4px 8px;font-size:.73rem">Make Admin</button>`;
+      acts += `<button type="button" onclick="delUser('${k}','${u.name}')" style="background:#3b0710;color:#fca5a5;padding:4px 8px;font-size:.73rem">Delete</button>`;
+    }
+    return `<div class="uitem"><span>${u.isAdmin ? '<span style="color:#f59e0b">★</span> ' : '👤 '}<strong>${u.name}</strong> ${isOwn ? '<span style="color:#f59e0b;font-size:.72rem">(Permanent Admin)</span>' : (u.isAdmin ? '<span style="color:#f59e0b;font-size:.72rem">(Admin)</span>' : '')}</span><div class="ubtns">${acts}</div></div>`;
+  }).join("") : "No accounts yet.";
+  const logs = lgObj ? Object.entries(lgObj).reverse() : [];
+  $("lList").innerHTML = logs.length ? logs.map(([lk, l]) => `<div class="logitem"><div class="logleft"><input type="checkbox" class="logchk" value="${lk}" onchange="updateSelBtn()"><div><strong style="color:#f59e0b">[${l.act}]</strong> ${l.det} <span style="color:#a1a1aa;font-size:.72rem">• ${l.t}</span></div></div><span onclick="delOneLog('${lk}')" style="color:#f87171;cursor:pointer;font-size:.8rem;padding:2px 6px" title="Delete">✕</span></div>`).join("") : "No activity logs yet.";
+}
+
+window.delOneLog = async (lk) => { await fetch(DB + "/logs/" + lk + ".json", { method: "DELETE" }); openDash(); };
+$("delSelBtn").onclick = async () => { const boxes = [...document.querySelectorAll(".logchk:checked")]; if (!boxes.length) return; await Promise.all(boxes.map(b => fetch(DB + "/logs/" + b.value + ".json", { method: "DELETE" }))); openDash(); };
+$("clrLogsBtn").onclick = async () => { if (confirm("Delete entire activity log table?")) { await fetch(DB + "/logs.json", { method: "DELETE" }); openDash(); } };
+window.setAdm = async (k, n, st) => { await fetch(DB + "/users/" + k + "/isAdmin.json", { method: "PUT", body: JSON.stringify(st) }); await addLog(st ? "Admin Granted" : "Admin Revoked", "Permanent Admin " + (st ? "made " : "removed ") + n + (st ? " an Admin" : " from Admin")); await load(); openDash(); };
+window.delUser = async (k, n) => { if (confirm("Remove user '" + n + "'?")) { await fetch(DB + "/users/" + k + ".json", { method: "DELETE" }); await addLog("User Removed", "Permanent Admin removed user " + n); await load(); openDash(); } };
+function hd(f) {
+  return new Promise(r => {
+    const d = new FileReader();
+    d.onload = () => {
+      const m = new Image();
+      m.onload = () => {
+        let w = m.width, h = m.height, x = 1400;
+        if (w > x || h > x) { if (w > h) { h = Math.round(h * x / w); w = x; } else { w = Math.round(w * x / h); h = x; } }
+        const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(m, 0, 0, w, h); r(c.toDataURL("image/jpeg", 0.9));
+      };
+      m.src = d.result;
+    };
+    d.readAsDataURL(f);
+  });
+}
+
+function isGoldPic(it) { if (it.pinned === true) return true; if (it.pinned === false) return false; return !!adminMap[keyOf(it.author || "proxy_cm")]; }
+
+async function toggleLike(k) {
+  const item = pics.find(x => x.k === k); if (!item) return;
+  const was = !!likedMap[k], cur = item.it.likes || 0, next = was ? Math.max(0, cur - 1) : cur + 1;
+  likedMap[k] = !was; localStorage.setItem("pcm_likes", JSON.stringify(likedMap)); item.it.likes = next;
+  draw(); if (inProfile) renderProfile(); if (activeKey === k) renderPreview(k);
+  await fetch(DB + "/pics/" + k + "/likes.json", { method: "PUT", body: JSON.stringify(next) });
+}
+
+function renderPreview(k) {
+  const item = pics.find(x => x.k === k); if (!item) return;
+  activeKey = k; const it = item.it, gold = isGoldPic(it), authorName = it.author || "ProXy CM", authorIsAdmin = !!adminMap[keyOf(authorName)];
+  $("pvImg").src = it.url; $("pvTitle").textContent = it.title;
+  $("pvBy").textContent = (gold && authorIsAdmin) ? `Uploaded by Admin ${authorName}` : `Uploaded by ${authorName}`;
+  $("pvBy").className = "by" + ((gold && authorIsAdmin) ? " adm-by" : "");
+  $("pvLikeBtn").textContent = (likedMap[k] ? "❤️ Liked (" : "🤍 Like (") + (it.likes || 0) + ")";
+  $("pvLikeBtn").onclick = () => toggleLike(k);
+  $("pvDlBtn").onclick = () => { const a = document.createElement("a"); a.href = it.url; a.download = it.title + "_ProxyCM.jpg"; a.click(); };
+  const cmts = it.comments ? Object.entries(it.comments) : [];
+  $("cmtList").innerHTML = cmts.length ? cmts.map(([ck, c]) => `<div class="cmt-item"><div><strong style="color:#fca5a5">${c.by}:</strong> ${c.txt}</div>${isAdm() ? `<span onclick="delCmt('${k}','${ck}')" style="color:#f87171;cursor:pointer;font-size:.75rem">✕</span>` : ''}</div>`).join("") : '<div style="color:#a1a1aa;text-align:center;padding:20px 0">No comments yet. Be the first!</div>';
+  $("pvBg").classList.add("open");
+}
+
+window.delCmt = async (k, ck) => { await fetch(DB + "/pics/" + k + "/comments/" + ck + ".json", { method: "DELETE" }); await load(); renderPreview(k); };
+$("cmtSend").onclick = async () => { const txt = $("cmtIn").value.trim(); if (!txt || !activeKey) return; const by = user ? (isAdm() ? "★ " + user.name : user.name) : "Guest"; $("cmtIn").value = ""; await fetch(DB + "/pics/" + activeKey + "/comments.json", { method: "POST", body: JSON.stringify({ by, txt, ts: Date.now() }) }); await load(); renderPreview(activeKey); };
+
+function renderCards(list, box, emptyMsg) {
+  box.innerHTML = "";
+  if (!list.length) { box.innerHTML = `<p style="color:#a1a1aa;grid-column:1/-1;text-align:center">${emptyMsg}</p>`; return; }
+  list.forEach(({ k, it }) => {
+    const gold = isGoldPic(it), authorName = it.author || "ProXy CM", authorIsAdmin = !!adminMap[keyOf(authorName)];
+    const c = document.createElement("div"); c.className = "card" + (gold ? " gold" : "");
+    const canRn = user && (!gold || isAdm()), uploaderText = (gold && authorIsAdmin) ? `Uploaded by Admin ${authorName}` : `Uploaded by ${authorName}`;
+    const lkCnt = it.likes || 0, cmCnt = it.comments ? Object.keys(it.comments).length : 0;
+    c.innerHTML = `${gold ? '<span class="gbadge">★ ADMIN</span>' : ''}<img src="${it.url}"><div class="info"><div class="title">${it.title}</div><div class="by ${(gold && authorIsAdmin) ? 'adm-by' : ''}">${uploaderText}</div><div class="social"><span class="lkBtn ${likedMap[k] ? 'liked' : ''}">${likedMap[k] ? '❤️' : '🤍'} ${lkCnt}</span><span class="cmBtn">💬 ${cmCnt}</span></div><div class="row"><button class="dl">Download HD</button><button class="ed">Edit</button></div><div class="menu"><button class="sh">Share</button>${canRn ? '<button class="rn">Rename</button>' : ''}${isAdm() ? `<button class="tg">${gold ? 'Unpin Gold' : '★ Pin Gold'}</button><button class="rm">Delete</button>` : ''}</div></div>`;
+    c.querySelector("img").onclick = () => renderPreview(k);
+    c.querySelector(".title").onclick = () => renderPreview(k);
+    c.querySelector(".cmBtn").onclick = () => renderPreview(k);
+    c.querySelector(".lkBtn").onclick = () => toggleLike(k);
+    c.querySelector(".dl").onclick = () => { const a = document.createElement("a"); a.href = it.url; a.download = it.title + "_ProxyCM.jpg"; a.click(); };
+    const m = c.querySelector(".menu");
+    c.querySelector(".ed").onclick = e => { e.stopPropagation(); document.querySelectorAll(".menu").forEach(x => x !== m && x.classList.remove("show")); m.classList.toggle("show"); };
+    c.querySelector(".sh").onclick = () => { navigator.clipboard.writeText(location.href); $("msg").textContent = "Link copied!"; };
+    if (canRn) c.querySelector(".rn").onclick = async () => { const n = prompt("Rename:", it.title); if (n && n.trim()) { const old = it.title; await fetch(DB + "/pics/" + k + "/title.json", { method: "PUT", body: JSON.stringify(n.trim()) }); await addLog("Renamed", user.name + " renamed '" + old + "' to '" + n.trim() + "'"); load(); } };
+    if (isAdm()) {
+      c.querySelector(".tg").onclick = async () => { await fetch(DB + "/pics/" + k + "/pinned.json", { method: "PUT", body: JSON.stringify(!gold) }); await addLog("Pin Changed", user.name + " toggled Gold Pin on '" + it.title + "'"); load(); };
+      c.querySelector(".rm").onclick = async () => { if (confirm("Delete?")) { await fetch(DB + "/pics/" + k + ".json", { method: "DELETE" }); await bumpStat("deletes"); await addLog("Deleted", user.name + " deleted '" + it.title + "'"); load(); } };
+    }
+    box.appendChild(c);
+  });
+}
+
+function draw() {
+  const q = $("srch").value.trim().toLowerCase();
+  let l = pics.slice().sort((a, b) => (isGoldPic(b.it) ? 1 : 0) - (isGoldPic(a.it) ? 1 : 0));
+  if (q) l = l.filter(x => x.it.title.toLowerCase().includes(q)).sort((a, b) => ((isGoldPic(b.it) ? 1 : 0) - (isGoldPic(a.it) ? 1 : 0)) || ((a.it.title.toLowerCase().startsWith(q) ? 0 : 1) - (b.it.title.toLowerCase().startsWith(q) ? 0 : 1)));
+  renderCards(l, $("grid"), "No picture found");
+}
+async function load() {
+  $("msg").textContent = "Loading...";
+  try {
+    await getPasses();
+    const uObj = await (await fetch(DB + "/users.json")).json().catch(() => null);
+    adminMap = { proxy_cm: true };
+    if (uObj) Object.entries(uObj).forEach(([k, u]) => { if (u && u.isAdmin) adminMap[k] = true; });
+    if (user) {
+      if (isMaster()) { user.isAdmin = true; localStorage.setItem("pcm_user", JSON.stringify(user)); }
+      else { const u = uObj ? uObj[keyOf(user.name)] : null; if (!u) { user = null; localStorage.removeItem("pcm_user"); } else { user.isAdmin = !!u.isAdmin; localStorage.setItem("pcm_user", JSON.stringify(user)); } }
+      syncUI();
+    }
+    const p = await (await fetch(DB + "/pfp.json")).json(); if (p) $("pfp").src = p;
+    const d = await (await fetch(DB + "/pics.json")).json(); $("msg").textContent = "";
+    pics = d ? Object.entries(d).reverse().map(([k, it]) => ({ k, it })) : [];
+    draw(); if (inProfile) renderProfile();
+  } catch (e) { $("msg").textContent = "Connection error!"; }
+}
+
+async function uploadPic() {
+  const f = $("fin").files.item(0); if (!f) { $("msg").textContent = "Select Photo first!"; return; }
+  $("save").disabled = true; $("msg").textContent = "Uploading HD photo...";
+  try {
+    const u = await hd(f), t = f.name.replace(/\.[^/.]+$/, "");
+    await fetch(DB + "/pics.json", { method: "POST", body: JSON.stringify({ title: t, url: u, author: user.name, likes: 0, ts: Date.now() }) });
+    await bumpStat("uploads"); await addLog("Uploaded", (isAdm() ? "Admin " : "") + user.name + " uploaded '" + t + "'");
+    $("fin").value = ""; $("pick").textContent = "Select Photo"; $("msg").textContent = "Uploaded!"; load();
+  } catch (e) { $("msg").textContent = "Upload error!"; }
+  $("save").disabled = false;
+}
+
+$("backHomeBtn").onclick = () => showView(false);
+$("accBtn").onclick = e => { e.stopPropagation(); if (!user) { $("mErr").textContent = ""; $("mbg").classList.add("open"); return; } $("accMenu").classList.toggle("show"); };
+$("logBtn").onclick = async () => {
+  const n = $("uIn").value.trim(), p = $("pIn").value; if (!n || !p) { $("mErr").textContent = "Enter username & password"; return; }
+  const k = keyOf(n); await getPasses();
+  if (k === "proxy_cm" && p === masterPass) { user = { name: "ProXy CM", isAdmin: true }; localStorage.setItem("pcm_user", JSON.stringify(user)); await fetch(DB + "/users/proxy_cm.json", { method: "PUT", body: JSON.stringify({ name: "ProXy CM", pass: p, isAdmin: true }) }); $("mbg").classList.remove("open"); syncUI(); load(); return; }
+  const d = await (await fetch(DB + "/users/" + k + ".json")).json();
+  if (!d || d.pass !== p) { $("mErr").textContent = "Invalid username or password!"; return; }
+  user = { name: d.name, isAdmin: !!d.isAdmin }; localStorage.setItem("pcm_user", JSON.stringify(user)); $("mbg").classList.remove("open"); syncUI(); load();
+};
+$("regBtn").onclick = async () => {
+  const n = $("uIn").value.trim(), p = $("pIn").value; if (!n || p.length < 3) { $("mErr").textContent = "Enter username & min 3 char password"; return; }
+  const k = keyOf(n); const ex = await (await fetch(DB + "/users/" + k + ".json")).json();
+  if (ex) { $("mErr").textContent = "Username already taken!"; return; }
+  const adm = (k === "proxy_cm" && p === masterPass);
+  await fetch(DB + "/users/" + k + ".json", { method: "PUT", body: JSON.stringify({ name: n, pass: p, isAdmin: adm }) });
+  user = { name: n, isAdmin: adm }; localStorage.setItem("pcm_user", JSON.stringify(user));
+  await addLog("New Account", "User '" + n + "' registered"); $("mbg").classList.remove("open"); $("msg").textContent = "Account created!"; syncUI(); load();
+};
+$("clsM").onclick = () => $("mbg").classList.remove("open");
+$("clsAdm").onclick = () => $("admBg").classList.remove("open");
+$("clsPv").onclick = () => { $("pvBg").classList.remove("open"); activeKey = null; };
+$("srch").oninput = draw;
+$("pfp").onclick = () => isAdm() ? $("pfpIn").click() : ($("msg").textContent = "Only Admin can change PFP!");
+$("pfpIn").onchange = async function() { const f = this.files.item(0); if (!f) return; $("msg").textContent = "Saving PFP..."; const u = await hd(f); await fetch(DB + "/pfp.json", { method: "PUT", body: JSON.stringify(u) }); $("pfp").src = u; await addLog("PFP Changed", user.name + " updated global PFP"); $("msg").textContent = "PFP Updated!"; };
+document.onclick = e => { if (!e.target.classList.contains("ed")) document.querySelectorAll(".menu").forEach(m => m.classList.remove("show")); if (e.target !== $("accBtn")) $("accMenu").classList.remove("show"); };
+syncUI(); load();
+</script>
+</body>
+</html>
+
