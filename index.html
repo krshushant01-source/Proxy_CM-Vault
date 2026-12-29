@@ -6,17 +6,20 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;width:100%;overflow-x:hidden;font-family:'Segoe UI',sans-serif;background:radial-gradient(circle at top,#3d0812 0%,#090406 50%,#030305 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 5%;background:rgba(12,5,8,.94);border-bottom:1px solid #ef444466;gap:10px;position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);box-shadow:0 4px 25px rgba(0,0,0,.6)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 5%;background:rgba(12,5,8,.96);border-bottom:1px solid #ef444466;gap:10px;position:sticky;top:0;z-index:50;box-shadow:0 4px 25px rgba(0,0,0,.6)}
 .brand,.nav,.up{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.pfp{width:54px;height:54px;border-radius:50%;border:2px solid #ef4444;box-shadow:0 0 18px #ef444499;object-fit:cover;transition:.25s;flex-shrink:0}
+.pfp{width:54px;height:54px;border-radius:50%;border:2px solid #ef4444;box-shadow:0 0 18px #ef444499;object-fit:cover;transition:.2s;flex-shrink:0}
 .pfp.adm{cursor:pointer;border-color:#f59e0b;box-shadow:0 0 22px #f59e0b}
 h1{margin:0;font-size:1.4rem;font-weight:800;background:linear-gradient(90deg,#fff,#fca5a5,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.3px}
 .sub{font-size:.76rem;color:#a1a1aa}
 .perm-badge{background:#1c1106;border:1px solid #f59e0b66;color:#fbbf24;padding:6px 12px;border-radius:8px;font-size:.8rem}
-.srch{padding:10px 14px;border-radius:10px;border:1px solid #ef444477;background:#1a0b10;color:#fff;outline:none;min-width:190px;transition:.2s}
+.srch-wrap{display:flex;align-items:center;gap:6px;min-width:230px}
+.srch{flex:1;padding:10px 14px;border-radius:10px;border:1px solid #ef444477;background:#1a0b10;color:#fff;outline:none;min-width:170px;transition:.15s}
 .srch:focus{border-color:#ef4444;box-shadow:0 0 12px #ef444466}
+.srch-clr{background:#241016;color:#fca5a5;border:1px solid #ef444477;padding:10px 12px;border-radius:10px;font-size:.8rem;font-weight:700;cursor:pointer;flex-shrink:0}
+.srch-clr:hover{background:#ef4444;color:#fff}
 .acc-wrap{position:relative}
-.abtn{background:#1c0d12;color:#fca5a5;border:1px solid #ef444477;padding:10px 15px;border-radius:10px;font-weight:700;cursor:pointer;transition:.2s}
+.abtn{background:#1c0d12;color:#fca5a5;border:1px solid #ef444477;padding:10px 15px;border-radius:10px;font-weight:700;cursor:pointer;transition:.15s}
 .abtn:hover{background:#2d0e17}
 .abtn.on{background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;border-color:#f59e0b;box-shadow:0 0 14px #f59e0b66}
 .dm-nav-btn{background:#240d14;color:#fca5a5;border:1px solid #ef444488;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;position:relative;display:none;align-items:center;gap:6px}
@@ -30,13 +33,13 @@ h1{margin:0;font-size:1.4rem;font-weight:800;background:linear-gradient(90deg,#f
 .acc-menu button:hover{background:#3b0710}
 main{flex:1;max-width:1220px;width:94%;margin:20px auto}
 .hero{background:linear-gradient(120deg,#220a11,#11070a);border:1px solid #ef444455;border-radius:16px;padding:15px 18px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-.hero h2{margin:0;font-size:1.05rem;color:#fca5a5}
-.hero p{margin:4px 0 0;font-size:.82rem;color:#a1a1aa}
+.hero h2{margin:0;font-size:1.02rem;color:#fca5a5;line-height:1.35}
+.hero p{margin:5px 0 0;font-size:.82rem;color:#a1a1aa}
 .box{background:#11070a;border:1px solid #ef444466;border-radius:16px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 12px 32px rgba(0,0,0,.55)}
-.yt{display:inline-flex;align-items:center;gap:8px;background:#1b0b10;border:1px solid #ef444477;color:#fff;text-decoration:none;padding:9px 14px;border-radius:10px;font-weight:700;font-size:.9rem;transition:.2s}
+.yt{display:inline-flex;align-items:center;gap:8px;background:#1b0b10;border:1px solid #ef444477;color:#fff;text-decoration:none;padding:9px 14px;border-radius:10px;font-weight:700;font-size:.9rem;transition:.15s}
 .yt:hover{background:#2f0d16;border-color:#ef4444}
 .ytb{background:#f00;color:#fff;font-size:.72rem;font-weight:900;padding:3px 6px;border-radius:5px}
-button{padding:10px 15px;border-radius:10px;border:none;font-weight:700;cursor:pointer;transition:.2s}
+button{padding:10px 15px;border-radius:10px;border:none;font-weight:700;cursor:pointer;transition:.15s}
 .pick{background:#241016;color:#fca5a5;border:1px dashed #ef4444}
 .pick:hover{background:#33121c}
 .save{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;box-shadow:0 4px 14px #ef444466}
@@ -51,20 +54,23 @@ button{padding:10px 15px;border-radius:10px;border:none;font-weight:700;cursor:p
 .u-dm-mini{background:#2d0e17;color:#fca5a5;border:1px solid #ef444477;padding:7px 11px;border-radius:9px;font-size:.8rem;flex-shrink:0}
 .u-dm-mini:hover{background:#ef4444;color:#fff}
 .grid{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
-.card{background:#11070a;border:1px solid #ef444444;border-radius:16px;position:relative;transition:.2s;box-shadow:0 10px 25px rgba(0,0,0,.5);overflow:hidden}
+.card{background:#11070a;border:1px solid #ef444444;border-radius:16px;position:relative;box-shadow:0 10px 25px rgba(0,0,0,.5);overflow:hidden;content-visibility:auto;contain-intrinsic-size:330px}
 .card.gold{border:2px solid #f59e0b;box-shadow:0 0 22px #f59e0b55}
 .gbadge{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;font-size:.68rem;font-weight:900;padding:4px 8px;border-radius:7px;box-shadow:0 3px 10px #000;z-index:2;pointer-events:none}
-.vbadge{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.78);border:1px solid #ef4444;color:#fca5a5;font-size:.66rem;font-weight:800;padding:3px 7px;border-radius:6px;z-index:2;pointer-events:none}
-.card img,.card video{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;cursor:pointer;background:#050304}
-.info{padding:12px}
-.title{font-weight:700;font-size:.96rem;margin-bottom:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
-.by-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
-.by{font-size:.76rem;color:#a1a1aa;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:6px;background:#1a0b10;max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.by.adm-by{color:#fbbf24}
-.card-msg-btn{background:#1c0d12;border:1px solid #ef444455;color:#fca5a5;padding:3px 8px;border-radius:6px;font-size:.73rem;flex-shrink:0}
-.card-msg-btn:hover{background:#ef4444;color:#fff}
-.social{display:flex;gap:8px;margin-bottom:9px;font-size:.78rem;color:#fca5a5}
-.social span{cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:7px;background:#1c0d12;border:1px solid #ef444433}
+.card img.main-pic{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;cursor:pointer;background:#050304}
+.info{padding:11px}
+.title{font-weight:700;font-size:.95rem;margin-bottom:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.by-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;background:#18090e;padding:4px 6px;border-radius:9px;border:1px solid #ef44442a}
+.by{font-size:.76rem;color:#e4e4e7;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-width:0;flex:1;overflow:hidden}
+.by.adm-by{color:#fbbf24;font-weight:700}
+.by-pfp{width:22px;height:22px;border-radius:50%;object-fit:cover;border:1px solid #ef4444;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;background:#2b0c14;color:#fca5a5}
+.by.adm-by .by-pfp{border-color:#f59e0b;color:#fbbf24}
+.by-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-dm-btn{background:#290d15;border:1px solid #ef444477;color:#fca5a5;padding:3px 8px;border-radius:6px;font-size:.7rem;font-weight:700;flex-shrink:0}
+.card-dm-btn:hover{background:#ef4444;color:#fff}
+.social{display:flex;gap:7px;margin-bottom:8px;font-size:.76rem;color:#fca5a5}
+.social span{cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:5px 6px;border-radius:7px;background:#1c0d12;border:1px solid #ef444433;flex:1;justify-content:center;white-space:nowrap}
+.social span:hover{border-color:#ef4444;background:#2b0c14}
 .social span.liked{background:#3b0710;border-color:#ef4444;color:#fff}
 .row{display:flex;gap:7px}
 .dl{flex:1;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;padding:8px;font-size:.82rem}
@@ -81,7 +87,7 @@ button{padding:10px 15px;border-radius:10px;border:none;font-weight:700;cursor:p
 .prof-av.gold-av{background:linear-gradient(135deg,#f59e0b,#b45309);color:#000;border-color:#fde68a;box-shadow:0 0 22px #f59e0b88}
 .prof-actions{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:4px}
 .prof-actions button{flex:1;min-width:120px;padding:10px 14px;font-size:.86rem}
-.mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(7px);z-index:99;align-items:center;justify-content:center;padding:10px}
+.mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;align-items:center;justify-content:center;padding:10px}
 .mbg.open{display:flex}
 .modal{background:#11070a;border:1px solid #ef444488;border-radius:18px;padding:20px;max-width:370px;width:100%;box-shadow:0 20px 50px #000}
 .modal.wide{max-width:740px;max-height:90vh;overflow-y:auto;border-color:#f59e0b}
@@ -91,31 +97,38 @@ button{padding:10px 15px;border-radius:10px;border:none;font-weight:700;cursor:p
 .mbtns button{flex:1}
 .del-opt-stack{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .del-opt-stack button{width:100%;padding:11px;font-size:.88rem}
-.chat-box{background:#11070a;border:1px solid #ef444488;border-radius:18px;max-width:860px;width:100%;height:86vh;display:grid;grid-template-columns:255px 1fr;overflow:hidden;box-shadow:0 25px 60px #000}
+.chat-box{background:#11070a;border:1px solid #ef444488;border-radius:18px;max-width:860px;width:100%;height:86vh;display:grid;grid-template-columns:280px 1fr;overflow:hidden;box-shadow:0 25px 60px #000}
 .chat-side{background:#0b0406;border-right:1px solid #ef444433;display:flex;flex-direction:column;overflow:hidden}
-.chat-side-head{padding:11px 13px;font-weight:800;color:#fca5a5;border-bottom:1px solid #ef444433;display:flex;justify-content:space-between;align-items:center;font-size:.9rem}
-.chat-srch-box{padding:7px;border-bottom:1px solid #ef444422;background:#110609}
-.chat-srch-box input{width:100%;padding:8px 10px;border-radius:8px;border:1px solid #ef444455;background:#1a0b10;color:#fff;font-size:.8rem;outline:none}
+.chat-side-head{padding:12px 14px;font-weight:800;color:#fca5a5;border-bottom:1px solid #ef444433;display:flex;justify-content:space-between;align-items:center;font-size:.95rem}
+.chat-srch-box{padding:8px;border-bottom:1px solid #ef444422;background:#110609}
+.chat-srch-box input{width:100%;padding:9px 11px;border-radius:9px;border:1px solid #ef444455;background:#1a0b10;color:#fff;font-size:.82rem;outline:none}
 .chat-threads{flex:1;overflow-y:auto}
-.th-item{padding:10px 12px;border-bottom:1px solid #ef444422;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.th-item{padding:11px 13px;border-bottom:1px solid #ef444422;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .th-item:hover,.th-item.act{background:#240d14}
 .th-item.adm-th{background:linear-gradient(90deg,rgba(245,158,11,.13),transparent);border-left:3px solid #f59e0b}
-.th-left{display:flex;align-items:center;gap:8px;min-width:0}
-.th-av{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid #ef4444;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.82rem;background:#240d14;color:#fca5a5}
+.th-left{display:flex;align-items:center;gap:10px;min-width:0}
+.av-wrap{position:relative;flex-shrink:0;width:40px;height:40px}
+.th-av{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid #ef4444;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.92rem;background:#240d14;color:#fca5a5}
 .th-av.gold-th{border-color:#f59e0b;color:#fbbf24}
-.th-name{font-weight:700;font-size:.86rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-dot{position:absolute;bottom:0;right:0;width:11px;height:11px;border-radius:50%;border:2px solid #0b0406;background:#09090b}
+.st-dot.on{background:#22c55e;box-shadow:0 0 8px #22c55e}
+.st-dot.off{background:#09090b;border-color:#52525b}
+.th-name{font-weight:700;font-size:.9rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .th-name.gold-txt{color:#fbbf24}
-.th-last{font-size:.72rem;color:#a1a1aa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:145px}
-.th-unread{background:#ef4444;color:#fff;font-size:.68rem;font-weight:800;padding:2px 6px;border-radius:99px;flex-shrink:0}
+.th-last{font-size:.74rem;color:#a1a1aa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:155px;margin-top:2px}
+.th-unread{background:#ef4444;color:#fff;font-size:.72rem;font-weight:800;min-width:22px;height:22px;padding:0 6px;border-radius:99px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .chat-main{display:flex;flex-direction:column;height:100%;overflow:hidden}
 .chat-head{padding:11px 14px;background:#16090d;border-bottom:1px solid #ef444433;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chat-head-left{display:flex;align-items:center;gap:9px;min-width:0}
+.back-chat-btn{display:none;background:#241016;color:#fca5a5;border:1px solid #ef444455;padding:6px 10px;border-radius:8px;font-size:.82rem}
 .chat-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;background:#080305}
 .bubble{max-width:84%;padding:9px 12px;border-radius:14px;font-size:.86rem;line-height:1.4;word-break:break-word}
 .bubble.me{align-self:flex-end;background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;border-bottom-right-radius:4px}
 .bubble.them{align-self:flex-start;background:#1d0d12;border:1px solid #ef444444;color:#f4f4f5;border-bottom-left-radius:4px}
 .b-sender-tag{font-size:.7rem;font-weight:800;color:#fbbf24;margin-bottom:3px}
 .b-reply-quote{background:rgba(0,0,0,.35);border-left:3px solid #fbbf24;padding:4px 8px;border-radius:5px;font-size:.74rem;color:#fde68a;margin-bottom:5px}
-.b-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:5px;font-size:.67rem;opacity:.9;flex-wrap:wrap}
+.b-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:5px;font-size:.67rem;opacity:.92;flex-wrap:wrap}
+.seen-tag{color:#93c5fd;font-weight:800}
 .b-acts{display:flex;gap:6px;align-items:center}
 .b-act-btn{cursor:pointer;color:#fde68a;font-weight:700;padding:2px 5px;border-radius:4px;background:rgba(0,0,0,.28)}
 .b-act-btn.del{color:#fca5a5}
@@ -125,7 +138,7 @@ button{padding:10px 15px;border-radius:10px;border:none;font-weight:700;cursor:p
 .chat-in-row input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid #ef444466;background:#1c0d12;color:#fff;outline:none}
 .pv-box{background:#11070a;border:1px solid #ef444477;border-radius:18px;max-width:920px;width:100%;max-height:90vh;display:grid;grid-template-columns:1.25fr 1fr;overflow:hidden;box-shadow:0 25px 60px #000}
 .pv-img-wrap{background:#050304;display:flex;align-items:center;justify-content:center;max-height:90vh;overflow:hidden}
-.pv-img-wrap img,.pv-img-wrap video{max-width:100%;max-height:90vh;object-fit:contain;display:block}
+.pv-img-wrap img{max-width:100%;max-height:90vh;object-fit:contain;display:block}
 .pv-side{padding:16px;display:flex;flex-direction:column;max-height:90vh;border-left:1px solid #ef444433}
 .pv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid #ef444433;padding-bottom:10px}
 .pv-acts{display:flex;gap:8px;margin:10px 0}
@@ -138,8 +151,6 @@ button{padding:10px 15px;border-radius:10px;border:none;font-weight:700;cursor:p
 .scard{background:#1a0b10;border:1px solid #f59e0b55;border-radius:12px;padding:10px 6px;text-align:center}
 .snum{font-size:1.25rem;font-weight:800;color:#f59e0b}
 .slbl{font-size:.7rem;color:#a1a1aa;margin-top:3px}
-.passbox{background:#1a0b10;border:1px solid #f59e0b55;border-radius:12px;padding:10px;margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.passbox input{flex:1;margin:0;min-width:140px;padding:9px 11px}
 .loghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap}
 .logbox{background:#0b0406;border:1px solid #ef444444;border-radius:10px;padding:9px;max-height:185px;overflow-y:auto;font-size:.79rem;margin-bottom:8px}
 .logitem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid #ef444422;color:#e4e4e7}
@@ -150,22 +161,30 @@ button{padding:10px 15px;border-radius:10px;border:none;font-weight:700;cursor:p
 .ubtns{display:flex;gap:6px}
 @media(max-width:720px){
   .pv-box{grid-template-columns:1fr;overflow-y:auto}
-  .pv-img-wrap img,.pv-img-wrap video{max-height:46vh}
+  .pv-img-wrap img{max-height:46vh}
   .pv-side{border-left:none;border-top:1px solid #ef444433}
-  .chat-box{grid-template-columns:1fr;height:90vh}
-  .chat-side{max-height:165px;border-right:none;border-bottom:1px solid #ef444444}
+  .chat-box{grid-template-columns:1fr;height:88vh}
+  .chat-box.list-only .chat-side{display:flex;max-height:none;height:100%;border-bottom:none}
+  .chat-box.list-only .chat-main{display:none}
+  .chat-box.in-chat .chat-side{display:none}
+  .chat-box.in-chat .chat-main{display:flex}
+  .back-chat-btn{display:inline-flex;align-items:center}
 }
 @media(max-width:560px){
   .stats{grid-template-columns:repeat(2,1fr)}
   .grid{grid-template-columns:repeat(2,1fr);gap:10px}
 }
 @media(max-width:640px){
-  header{position:static;backdrop-filter:none;padding:12px 3%;justify-content:center;text-align:center}
+  header{position:static;padding:12px 3%;justify-content:center;text-align:center}
   .brand{width:100%;justify-content:center}
-  .nav{width:100%;justify-content:center;gap:7px}
+  .nav{width:100%;justify-content:center;gap:8px}
   .perm-badge{width:100%;text-align:center}
-  .srch{flex:1;min-width:0;text-align:center}
-  .hero{text-align:center}
+  .srch-wrap{width:100%;flex:none}
+  .srch{width:100%;padding:11px 14px;font-size:.9rem}
+  .dm-nav-btn,.acc-wrap{flex:1}
+  .dm-nav-btn,.abtn{width:100%;justify-content:center}
+  .hero{text-align:center;padding:14px 12px}
+  .hero h2{font-size:.96rem}
   .box{justify-content:center;text-align:center}
   .up{width:100%;flex-direction:column;align-items:stretch}
   .up button{width:100%;padding:12px}
@@ -184,7 +203,10 @@ footer{text-align:center;padding:14px;border-top:1px solid #ef444444;color:#a1a1
   <div class="brand"><img id="pfp" class="pfp" src="ChatGPT Image Dec 8, 2025, 04_24_23 PM - Copy.png" alt="ProXy CM"><input type="file" id="pfpIn" accept="image/*" hidden><div><h1>Proxy CM Vault</h1><div class="sub">Official HD Anime Vault</div></div></div>
   <div class="nav">
     <span class="perm-badge">Permanent Admin ProXy CM</span>
-    <input type="text" id="srch" class="srch" placeholder="Search photo, video or user...">
+    <div class="srch-wrap">
+      <input type="text" id="srch" class="srch" placeholder="Search photo or user...">
+      <button type="button" id="srchClr" class="srch-clr">Clear</button>
+    </div>
     <button type="button" class="dm-nav-btn" id="dmNavBtn">Messages <span class="badge-dot" id="dmBadge">0</span></button>
     <div class="acc-wrap">
       <button type="button" class="abtn" id="accBtn">Login / Sign Up</button>
@@ -195,7 +217,7 @@ footer{text-align:center;padding:14px;border-top:1px solid #ef444444;color:#a1a1
 <main>
   <div id="homeView">
     <div class="hero">
-      <div><h2>Upload &amp; Download Photos &amp; Videos in HD</h2><p>Click on user profile for DM and chat info! Click any media for full HD preview or download.</p></div>
+      <div><h2>Upload &amp; Download Photos in HD</h2><p>Click on user profile for DM and chat info! Click any photo for full HD preview, likes, comments, or download.</p></div>
     </div>
     <div class="box"><a id="yt" class="yt" target="_blank" rel="noopener"><span class="ytb">YT</span><span>ProXy CM</span><span style="color:#fca5a5;font-size:.8rem">Go &amp; Subscribe</span></a><div class="up" id="upArea"></div><div class="msg" id="msg"></div></div>
     <div class="srch-users" id="srchUsers"></div>
@@ -220,7 +242,7 @@ footer{text-align:center;padding:14px;border-top:1px solid #ef444444;color:#a1a1
       </div>
       <div class="stats" id="profStats"></div>
     </div>
-    <h3 id="profGridTitle" style="margin:0 0 6px;color:#fca5a5;font-size:1.05rem">Uploaded Media</h3>
+    <h3 id="profGridTitle" style="margin:0 0 6px;color:#fca5a5;font-size:1.05rem">Uploaded Photos</h3>
     <div class="grid" id="profGrid"></div>
   </div>
 </main>
@@ -239,15 +261,18 @@ footer{text-align:center;padding:14px;border-top:1px solid #ef444444;color:#a1a1
 </div>
 
 <div class="mbg" id="dmBg">
-  <div class="chat-box">
+  <div class="chat-box list-only" id="chatBox">
     <div class="chat-side">
-      <div class="chat-side-head"><span>All Users &amp; Admins</span><button type="button" id="clsDmMobile" style="background:#241016;color:#fca5a5;padding:4px 9px;font-size:.8rem">X</button></div>
-      <div class="chat-srch-box"><input type="text" id="chatUserSrch" placeholder="Search ID to chat..."></div>
+      <div class="chat-side-head"><span>Direct Messages</span><button type="button" id="clsDmMobile" style="background:#241016;color:#fca5a5;padding:5px 10px;font-size:.8rem">X</button></div>
+      <div class="chat-srch-box"><input type="text" id="chatUserSrch" placeholder="Search username to chat..."></div>
       <div class="chat-threads" id="chatThreads"></div>
     </div>
     <div class="chat-main">
       <div class="chat-head">
-        <div><strong id="chatPeerName" style="color:#fff;font-size:1rem">Select a user</strong><div id="chatPeerSub" style="font-size:.74rem;color:#fbbf24">Admins appear at the top</div></div>
+        <div class="chat-head-left">
+          <button type="button" class="back-chat-btn" id="backChatListBtn">&larr;</button>
+          <div><strong id="chatPeerName" style="color:#fff;font-size:1rem">Select a user</strong><div id="chatPeerSub" style="font-size:.74rem;color:#fbbf24">Click any user to start chatting</div></div>
+        </div>
         <button type="button" id="clsDm" style="background:#241016;color:#fca5a5;padding:6px 11px">Close</button>
       </div>
       <div class="chat-msgs" id="chatMsgs"></div>
@@ -258,14 +283,17 @@ footer{text-align:center;padding:14px;border-top:1px solid #ef444444;color:#a1a1
 </div>
 
 <div class="mbg" id="ownerMonitorBg" style="z-index:210">
-  <div class="chat-box" style="border-color:#f59e0b">
+  <div class="chat-box list-only" id="monBox" style="border-color:#f59e0b">
     <div class="chat-side">
-      <div class="chat-side-head" style="color:#fbbf24"><span>All User Chats</span><button type="button" id="clsMonMobile" style="background:#241016;color:#fca5a5;padding:4px 9px;font-size:.8rem">X</button></div>
+      <div class="chat-side-head" style="color:#fbbf24"><span>All User Chats</span><button type="button" id="clsMonMobile" style="background:#241016;color:#fca5a5;padding:5px 10px;font-size:.8rem">X</button></div>
       <div class="chat-threads" id="monThreads"></div>
     </div>
     <div class="chat-main">
       <div class="chat-head">
-        <div><strong id="monTitle" style="color:#fbbf24;font-size:1rem">Owner Chat Monitor</strong><div id="monSub" style="font-size:.74rem;color:#a1a1aa">Only Permanent Admin ProXy CM can view</div></div>
+        <div class="chat-head-left">
+          <button type="button" class="back-chat-btn" id="backMonListBtn">&larr;</button>
+          <div><strong id="monTitle" style="color:#fbbf24;font-size:1rem">Owner Chat Monitor</strong><div id="monSub" style="font-size:.74rem;color:#a1a1aa">Only Permanent Admin ProXy CM can view</div></div>
+        </div>
         <button type="button" id="clsMon" style="background:#241016;color:#fca5a5;padding:6px 11px">Close</button>
       </div>
       <div class="chat-msgs" id="monMsgs"></div>
@@ -293,22 +321,50 @@ footer{text-align:center;padding:14px;border-top:1px solid #ef444444;color:#a1a1
 const YT = ["https://youtube.com", "channel", "UCAWbfGdYDzVenXISXRPfbKw"].join("/");
 const DB = ["https://", "proxy-cm-a6b8d-default-rtdb", ".firebaseio.com"].join("");
 const PERM_ADMIN_PASS = "ProXy@786";
+const PIC_CANDIDATES = ["pics", "media", "uploads", "gallery", "vault", "photos"];
 const $ = i => document.getElementById(i);
 $("yt").href = YT;
 
 let user = JSON.parse(localStorage.getItem("pcm_user") || "null");
 let likedMap = JSON.parse(localStorage.getItem("pcm_likes") || "{}");
 let hiddenDmMap = JSON.parse(localStorage.getItem("pcm_hidden_dms") || "{}");
-let pics = [], usersMap = {}, dmMap = {}, admPass = "Kismat.!.", masterPass = "Kismat.!.", adminMap = { proxy_cm: true };
-let activeKey = null, viewingUserKey = null, activeChatPeer = null, activeMonTid = null, replyDraft = null, editDraft = null, activePicNode = "pics";
+let pics = JSON.parse(localStorage.getItem("pcm_cache_pics") || "[]");
+let usersMap = JSON.parse(localStorage.getItem("pcm_cache_users") || "{}");
+let dmMap = {}, adminMap = JSON.parse(localStorage.getItem("pcm_cache_admins") || '{"proxy_cm":true}');
+let activeKey = null, viewingUserKey = null, activeChatPeer = null, activeMonTid = null, replyDraft = null, editDraft = null;
+let detectedPicNodes = JSON.parse(localStorage.getItem("pcm_pic_nodes") || "null");
+let lastPicsHash = "", isFetchingPics = false;
 
 const keyOf = u => (u || "").trim().toLowerCase().replace(/[^a-z0-9_]/g, "_");
 const isAdm = () => !!(user && user.isAdmin);
 const isMaster = () => !!(user && (user.key || keyOf(user.name)) === "proxy_cm");
-const todayStr = () => new Date().toISOString().slice(0, 10);
 const threadIdOf = (a, b) => [a, b].sort().join("__");
-const getPicSrc = it => (it && (it.src || it.url || it.img || it.image || it.data)) || "";
-const isVideoItem = it => !!(it && (it.mediaType === "video" || getPicSrc(it).startsWith("data:video/")));
+const getPicSrc = it => (it && (it.src || it.url || it.img || it.image || it.data || it.photo)) || "";
+const isVideoData = s => typeof s === "string" && s.startsWith("data:video/");
+const isOnline = u => !!(u && u.lastSeen && (Date.now() - u.lastSeen) < 65000);
+
+function resolveAuthor(it) {
+  const rawName = (it && (it.by || it.user || it.uploader || it.author || it.username || it.owner || it.byName)) || "";
+  let k = (it && (it.byKey || it.uid || it.userKey)) || keyOf(rawName);
+  if (!usersMap[k] && rawName) {
+    const low = rawName.trim().toLowerCase();
+    const found = Object.entries(usersMap).find(([uk, u]) => u && u.name && (u.name.trim().toLowerCase() === low || keyOf(u.name) === keyOf(rawName)));
+    if (found) k = found[0];
+  }
+  const uObj = usersMap[k] || {};
+  const name = uObj.name || rawName || (k === "proxy_cm" ? "ProXy CM" : "Member");
+  const pfp = uObj.pfp || (k === "proxy_cm" ? $("pfp").src : "");
+  const isAdmUser = !!(it && it.byAdmin) || !!adminMap[k] || k === "proxy_cm";
+  return { key: k, name, pfp, isAdmUser };
+}
+
+function pingPresence() {
+  if (!user) return;
+  const myKey = user.key || keyOf(user.name);
+  if (usersMap[myKey]) usersMap[myKey].lastSeen = Date.now();
+  fbReq("users/" + myKey, "PATCH", { lastSeen: Date.now() });
+}
+setInterval(pingPresence, 25000);
 
 function isHiddenForMe(tid, mk, m) {
   if (!user) return false;
@@ -332,7 +388,7 @@ function askCenterConfirm(title, text) {
 function askInstagramDelete(isSender) {
   return new Promise(res => {
     $("confirmTitle").textContent = "Delete Message?";
-    $("confirmText").textContent = isSender ? "Choose how you want to delete this message:" : "You can only remove this message from your own view:";
+    $("confirmText").textContent = isSender ? "Choose how you want to delete this message:" : "Remove this message from your view?";
     $("confirmBtnsArea").className = "del-opt-stack";
     let html = "";
     if (isSender) html += '<button type="button" class="save" id="delAllOpt">Delete for Everyone</button>';
@@ -345,729 +401,989 @@ function askInstagramDelete(isSender) {
     $("delCancelOpt").onclick = () => { $("confirmBg").classList.remove("open"); res(null); };
   });
 }
-
-async function addLog(act, det) {
-  const t = new Date().toLocaleString("en-IN", { hour12: true, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-  await fetch(DB + "/logs.json", { method: "POST", body: JSON.stringify({ act, by: user ? user.name : "Guest", det, t }) }).catch(() => {});
+async function fbReq(path, method = "GET", body = null) {
+  try {
+    const opt = { method };
+    if (body !== null) {
+      opt.headers = { "Content-Type": "application/json" };
+      opt.body = JSON.stringify(body);
+    }
+    const r = await fetch(`${DB}/${path}.json?t=${Date.now()}`, opt);
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (e) { return null; }
 }
 
-async function bumpStat(k) {
-  const v = (await (await fetch(DB + "/stats/" + k + ".json")).json()) || 0;
-  await fetch(DB + "/stats/" + k + ".json", { method: "PUT", body: JSON.stringify(v + 1) }).catch(() => {});
+function addLog(text) {
+  const actor = user ? (isMaster() ? "[Permanent Admin] " : (isAdm() ? "[Admin] " : "[User] ")) + user.name : "[Guest]";
+  fbReq("logs", "POST", { text: `${actor} ${text}`, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
 }
 
-async function getPasses() {
-  const s = await (await fetch(DB + "/settings.json")).json().catch(() => null);
-  if (s && s.admPass) admPass = s.admPass;
-  if (s && s.masterPass) masterPass = s.masterPass;
+async function permanentlyWipeUser(targetKey, targetName) {
+  if (!isMaster() || !targetKey || targetKey === "proxy_cm") return;
+  await fbReq("users/" + targetKey, "DELETE");
+  await fbReq("admins/" + targetKey, "DELETE");
+
+  for (const it of pics) {
+    const node = it._node || "pics";
+    const au = resolveAuthor(it);
+    if (au.key === targetKey || keyOf(au.name) === keyOf(targetName)) {
+      await fbReq(`${node}/${it.key}`, "DELETE");
+    } else if (it.comments) {
+      for (const [ck, cm] of Object.entries(it.comments)) {
+        if (cm && (cm.byKey === targetKey || keyOf(cm.by) === targetKey)) {
+          await fbReq(`${node}/${it.key}/comments/${ck}`, "DELETE");
+        }
+      }
+    }
+  }
+
+  const freshDms = await fbReq("dms");
+  if (freshDms) {
+    for (const [tid, thread] of Object.entries(freshDms)) {
+      const parts = tid.split("__");
+      if (parts.includes(targetKey)) {
+        await fbReq("dms/" + tid, "DELETE");
+      } else if (thread && typeof thread === "object") {
+        for (const [mk, m] of Object.entries(thread)) {
+          if (m && (m.from === targetKey || m.to === targetKey)) {
+            await fbReq(`dms/${tid}/${mk}`, "DELETE");
+          }
+        }
+      }
+    }
+  }
+
+  addLog(`permanently deleted user ${targetName} and wiped all their photos, comments & chats`);
 }
-function getUserNameByKey(uk) {
-  if (uk === "proxy_cm") return (usersMap.proxy_cm && usersMap.proxy_cm.name) || "ProXy CM";
-  if (usersMap[uk] && usersMap[uk].name) return usersMap[uk].name;
-  const foundPic = pics.find(x => (x.it.authorKey || keyOf(x.it.author)) === uk);
-  return foundPic ? foundPic.it.author : uk;
+function renderHeader() {
+  $("pfp").classList.toggle("adm", isAdm());
+  $("dmNavBtn").style.display = user ? "inline-flex" : "none";
+  if (!user) {
+    $("accBtn").textContent = "Login / Sign Up";
+    $("accBtn").classList.remove("on");
+    $("upArea").innerHTML = `<button type="button" class="save" onclick="openAuth()">Login or Sign Up to Upload Photos</button>`;
+  } else {
+    const tag = isMaster() ? "[Permanent Admin] " : (isAdm() ? "[Admin] " : "");
+    $("accBtn").textContent = tag + user.name + " v";
+    $("accBtn").classList.toggle("on", isAdm());
+    $("upArea").innerHTML = `<button type="button" class="pick" id="pickBtn">Choose Photo from Gallery</button><input type="file" id="fileIn" accept="image/*" hidden><button type="button" class="save" id="upBtn">Upload Photo</button>`;
+    $("pickBtn").onclick = () => $("fileIn").click();
+    $("fileIn").onchange = () => {
+      const f = $("fileIn").files[0];
+      $("msg").textContent = f ? "Selected: " + f.name : "";
+    };
+    $("upBtn").onclick = uploadPhoto;
+  }
 }
 
-function showView(uk) {
-  viewingUserKey = uk || null;
-  $("homeView").style.display = viewingUserKey ? "none" : "block";
-  $("profView").style.display = viewingUserKey ? "block" : "none";
-  if (viewingUserKey) renderProfile(viewingUserKey);
-}
-
-window.openUserProfile = uk => {
-  if (!uk) return;
-  $("pvBg").classList.remove("open");
-  $("accMenu").classList.remove("show");
-  showView(uk);
-  window.scrollTo({ top: 0, behavior: "smooth" });
+$("srchClr").onclick = () => {
+  $("srch").value = "";
+  renderGrid();
+  $("srch").focus();
 };
 
-function renderProfile(uk) {
-  const targetKey = uk || (user && (user.key || keyOf(user.name)));
-  if (!targetKey) return;
-  const uObj = usersMap[targetKey] || {};
-  const displayName = getUserNameByKey(targetKey) || "User";
-  const isTargetMaster = targetKey === "proxy_cm";
-  const isTargetAdm = !!(uObj.isAdmin || adminMap[targetKey]);
-  const myKey = user ? (user.key || keyOf(user.name)) : "";
-  const isOwnProfile = !!(user && myKey === targetKey);
+$("accBtn").onclick = e => {
+  e.stopPropagation();
+  if (!user) { openAuth(); return; }
+  const myKey = user.key || keyOf(user.name);
+  let html = `<button type="button" onclick="openProfile('${myKey}')">My Profile</button>`;
+  html += `<button type="button" onclick="openDmModal()">Messages</button>`;
+  if (isAdm()) html += `<button type="button" onclick="openAdminPanel()">Admin Control Panel</button>`;
+  if (isMaster()) html += `<button type="button" onclick="openOwnerMonitor()">Owner Chat Monitor</button>`;
+  html += `<button type="button" onclick="logoutUser()">Logout</button>`;
+  $("accMenu").innerHTML = html;
+  $("accMenu").classList.toggle("show");
+};
 
-  const myPics = pics.filter(x => (x.it.authorKey || keyOf(x.it.author || "proxy_cm")) === targetKey);
-  let totalLikes = 0, totalCmts = 0;
-  myPics.forEach(x => {
-    totalLikes += (x.it.likes || 0);
-    totalCmts += x.it.comments ? Object.keys(x.it.comments).length : 0;
+function logoutUser() {
+  user = null;
+  localStorage.removeItem("pcm_user");
+  $("accMenu").classList.remove("show");
+  showHome();
+  renderHeader();
+  renderGrid();
+}
+
+function compressImage(file, maxW = 1150, q = 0.84) {
+  return new Promise(res => {
+    const r = new FileReader();
+    r.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        res(c.toDataURL("image/jpeg", q));
+      };
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+async function uploadPhoto() {
+  if (!user) { openAuth(); return; }
+  const f = $("fileIn").files[0];
+  if (!f) { $("msg").textContent = "Please choose a photo from gallery first."; return; }
+  if (!f.type.startsWith("image/")) { $("msg").textContent = "Only photo files (JPG, PNG, WEBP) are allowed."; return; }
+  $("msg").textContent = "Uploading HD photo...";
+  const src = await compressImage(f);
+  const title = f.name.replace(/\.[^/.]+$/, "");
+  const myKey = user.key || keyOf(user.name);
+  const targetNode = (detectedPicNodes && detectedPicNodes[0]) || "pics";
+  const item = { title, src, by: user.name, byKey: myKey, byAdmin: isAdm(), likes: 0, ts: Date.now() };
+  await fbReq(targetNode, "POST", item);
+  addLog(`uploaded photo "${title}"`);
+  $("fileIn").value = "";
+  $("msg").textContent = "Uploaded successfully!";
+  setTimeout(() => { $("msg").textContent = ""; }, 2200);
+  await syncPics(true);
+}
+function buildCard(it) {
+  const src = getPicSrc(it);
+  const node = it._node || "pics";
+  const myKey = user ? (user.key || keyOf(user.name)) : "";
+  const au = resolveAuthor(it);
+  const isOwner = myKey && (au.key === myKey || keyOf(au.name) === keyOf(user.name));
+  const canEdit = isAdm() || isOwner;
+  const liked = !!likedMap[it.key];
+  const cCount = it.comments ? Object.keys(it.comments).length : 0;
+  const showDmBtn = au.key && (!myKey || myKey !== au.key);
+
+  const card = document.createElement("div");
+  card.className = "card" + (au.isAdmUser ? " gold" : "");
+  card.innerHTML = `
+    ${au.isAdmUser ? '<span class="gbadge">ADMIN HD</span>' : ''}
+    <img class="main-pic" src="${src}" alt="${it.title || 'Anime HD'}" loading="lazy" decoding="async">
+    <div class="info">
+      <div class="title" title="${it.title || ''}">${it.title || "Untitled"}</div>
+      <div class="by-row">
+        <span class="by ${au.isAdmUser ? 'adm-by' : ''}" onclick="openProfile('${au.key}')">
+          ${au.pfp ? `<img class="by-pfp" src="${au.pfp}" alt="">` : `<span class="by-pfp">${(au.name || 'U')[0].toUpperCase()}</span>`}
+          <span class="by-txt">${au.name}</span>
+        </span>
+        ${showDmBtn ? `<button type="button" class="card-dm-btn" onclick="event.stopPropagation();openDmWith('${au.key}')">DM</button>` : ''}
+      </div>
+      <div class="social">
+        <span class="lk-btn ${liked ? 'liked' : ''}">Like (${it.likes || 0})</span>
+        <span class="cm-btn">Comment (${cCount})</span>
+      </div>
+      <div class="row">
+        <button type="button" class="dl">Download HD</button>
+        ${canEdit ? '<button type="button" class="ed">...</button>' : ''}
+      </div>
+      ${canEdit ? `<div class="menu"><button type="button" class="rn-btn">Rename Photo</button><button type="button" class="del-btn" style="color:#f87171">Delete Photo</button></div>` : ''}
+    </div>`;
+
+  card.querySelector("img.main-pic").onclick = () => openPreview(it.key, false);
+  card.querySelector(".title").onclick = () => openPreview(it.key, false);
+  card.querySelector(".lk-btn").onclick = e => { e.stopPropagation(); toggleLike(it.key); };
+  card.querySelector(".cm-btn").onclick = e => { e.stopPropagation(); openPreview(it.key, true); };
+  card.querySelector(".dl").onclick = () => downloadMedia(src, (it.title || "proxy-cm-hd") + ".jpg");
+
+  if (canEdit) {
+    const edBtn = card.querySelector(".ed");
+    const menu = card.querySelector(".menu");
+    edBtn.onclick = e => {
+      e.stopPropagation();
+      document.querySelectorAll(".menu").forEach(m => { if (m !== menu) m.classList.remove("show"); });
+      menu.classList.toggle("show");
+    };
+    card.querySelector(".rn-btn").onclick = async () => {
+      menu.classList.remove("show");
+      const nn = prompt("Enter new photo title:", it.title || "");
+      if (nn && nn.trim()) {
+        await fbReq(`${node}/${it.key}`, "PATCH", { title: nn.trim() });
+        addLog(`renamed photo to "${nn.trim()}"`);
+        await syncPics(true);
+      }
+    };
+    card.querySelector(".del-btn").onclick = async () => {
+      menu.classList.remove("show");
+      if (await askCenterConfirm("Delete Photo?", `Delete "${it.title || 'this photo'}" permanently?`)) {
+        await fbReq(`${node}/${it.key}`, "DELETE");
+        addLog(`deleted photo "${it.title || 'Untitled'}"`);
+        await syncPics(true);
+      }
+    };
+  }
+  return card;
+}
+
+function renderGrid() {
+  const q = ($("srch").value || "").trim().toLowerCase();
+  const uBox = $("srchUsers");
+  uBox.innerHTML = "";
+  if (q) {
+    Object.entries(usersMap).forEach(([k, u]) => {
+      if (!u || !u.name) return;
+      if (u.name.toLowerCase().includes(q) || k.includes(q)) {
+        const isUAdm = !!(adminMap[k] || k === "proxy_cm");
+        const roleTxt = k === "proxy_cm" ? "Permanent Admin" : (isUAdm ? "Admin" : "Member");
+        const div = document.createElement("div");
+        div.className = "u-card-lg";
+        div.innerHTML = `
+          <div class="u-card-left" onclick="openProfile('${k}')">
+            ${u.pfp ? `<img src="${u.pfp}" alt="">` : `<div class="u-card-init">${u.name[0].toUpperCase()}</div>`}
+            <div class="u-card-info"><div class="u-card-name">${u.name}</div><div class="u-card-role">${roleTxt}</div></div>
+          </div>
+          <button type="button" class="u-dm-mini" onclick="openDmWith('${k}')">Message</button>`;
+        uBox.appendChild(div);
+      }
+    });
+  }
+
+  const g = $("grid");
+  const frag = document.createDocumentFragment();
+  const list = pics.filter(it => {
+    const s = getPicSrc(it);
+    if (!s || isVideoData(s)) return false;
+    if (!q) return true;
+    const au = resolveAuthor(it);
+    return (it.title || "").toLowerCase().includes(q) || au.name.toLowerCase().includes(q) || au.key.includes(q);
   });
 
-  const roleLabel = isTargetMaster ? "Permanent Admin (Owner)" : (isTargetAdm ? "Admin" : "Vault Member");
-  $("profAv").innerHTML = uObj.pfp ? `<img src="${uObj.pfp}" alt="${displayName}">` : displayName.charAt(0).toUpperCase();
-  $("profAv").className = "prof-av" + (isTargetAdm ? " gold-av" : "");
-  $("profName").textContent = displayName;
-  $("profRole").textContent = roleLabel;
-  $("profRole").style.color = isTargetAdm ? "#fbbf24" : "#fca5a5";
-  $("editProfBtn").style.display = isOwnProfile ? "inline-block" : "none";
-  $("profMsgBtn").style.display = !isOwnProfile ? "inline-block" : "none";
-  $("profMsgBtn").onclick = () => openChatWith(targetKey);
+  if (!list.length) {
+    g.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#a1a1aa;padding:30px">No photos found.</div>`;
+    return;
+  }
+  list.forEach(it => frag.appendChild(buildCard(it)));
+  g.innerHTML = "";
+  g.appendChild(frag);
+}
+$("srch").oninput = renderGrid;
 
-  const canOwnerDelete = isMaster() && !isTargetMaster;
-  $("delProfOwnerBtn").style.display = canOwnerDelete ? "inline-block" : "none";
+function showHome() {
+  viewingUserKey = null;
+  $("homeView").style.display = "block";
+  $("profView").style.display = "none";
+}
+$("backHomeBtn").onclick = showHome;
+
+function openProfile(uk) {
+  $("accMenu").classList.remove("show");
+  viewingUserKey = uk;
+  const u = usersMap[uk] || { name: uk, pfp: "" };
+  const targetDisplayName = (u.name || uk).trim().toLowerCase();
+  const targetNormKey = keyOf(u.name || uk);
+  const isUAdm = !!(adminMap[uk] || uk === "proxy_cm");
+  const myKey = user ? (user.key || keyOf(user.name)) : "";
+
+  const userPics = pics.filter(p => {
+    if (isVideoData(getPicSrc(p))) return false;
+    const au = resolveAuthor(p);
+    return au.key === uk || keyOf(au.key) === targetNormKey || au.name.trim().toLowerCase() === targetDisplayName || keyOf(au.name) === targetNormKey;
+  });
+  const totalLikes = userPics.reduce((s, p) => s + (p.likes || 0), 0);
+
+  $("homeView").style.display = "none";
+  $("profView").style.display = "block";
+  $("profName").textContent = u.name || uk;
+  $("profRole").textContent = uk === "proxy_cm" ? "Permanent Admin" : (isUAdm ? "Admin" : "Vault Member");
+
+  const av = $("profAv");
+  av.className = "prof-av" + (isUAdm ? " gold-av" : "");
+  av.innerHTML = u.pfp ? `<img src="${u.pfp}" alt="">` : (u.name || "U")[0].toUpperCase();
+
+  $("profMsgBtn").style.display = (user && myKey !== uk) ? "inline-block" : "none";
+  $("profMsgBtn").onclick = () => openDmWith(uk);
+
+  $("editProfBtn").style.display = (user && myKey === uk) ? "inline-block" : "none";
+  $("delProfOwnerBtn").style.display = (isMaster() && uk !== "proxy_cm") ? "inline-block" : "none";
   $("delProfOwnerBtn").onclick = async () => {
-    if (!canOwnerDelete) return;
-    if (!(await askCenterConfirm("Delete This Profile?", `Permanently delete user "${displayName}"?`))) return;
-    await fetch(DB + "/users/" + targetKey + ".json", { method: "DELETE" });
-    await addLog("Profile Deleted", `ProXy CM deleted profile: ${displayName}`);
-    $("msg").textContent = `Profile "${displayName}" deleted!`;
-    showView(null);
-    await load();
+    if (await askCenterConfirm("Permanently Delete User?", `Erase ${u.name || uk} and ALL their photos, comments & chats forever?`)) {
+      await permanentlyWipeUser(uk, u.name || uk);
+      showHome();
+      await syncFast();
+      await syncPics(true);
+    }
   };
 
-  $("profGridTitle").textContent = isOwnProfile ? "My Uploaded Media" : `${displayName}'s Uploaded Media`;
-  $("profStats").innerHTML = `<div class="scard"><div class="snum">${myPics.length}</div><div class="slbl">Total Posts</div></div><div class="scard"><div class="snum">${totalLikes}</div><div class="slbl">Likes Received</div></div><div class="scard"><div class="snum">${totalCmts}</div><div class="slbl">Comments Received</div></div><div class="scard"><div class="snum">${isTargetAdm ? "ADMIN" : "USER"}</div><div class="slbl">Account Role</div></div>`;
-  renderCards(myPics, $("profGrid"), isOwnProfile ? "You haven't uploaded any media yet!" : "No media uploaded by this user yet.");
+  $("profStats").innerHTML = `
+    <div class="scard"><div class="snum">${userPics.length}</div><div class="slbl">Photos</div></div>
+    <div class="scard"><div class="snum">${totalLikes}</div><div class="slbl">Total Likes</div></div>
+    <div class="scard"><div class="snum" style="color:${isOnline(u) ? '#22c55e' : '#71717a'}">${isOnline(u) ? 'Online' : 'Offline'}</div><div class="slbl">Status</div></div>
+    <div class="scard"><div class="snum">${uk === 'proxy_cm' ? 'Owner' : (isUAdm ? 'Admin' : 'Member')}</div><div class="slbl">Rank</div></div>`;
+
+  const pg = $("profGrid");
+  pg.innerHTML = "";
+  if (!userPics.length) {
+    pg.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#a1a1aa;padding:24px">No photos uploaded yet.</div>`;
+  } else {
+    const frag = document.createDocumentFragment();
+    userPics.forEach(p => frag.appendChild(buildCard(p)));
+    pg.appendChild(frag);
+  }
 }
-window.openChatWith = async peerKey => {
-  if (!user) { $("mErr").textContent = "Please Login first to send a message!"; $("mbg").classList.add("open"); return; }
+function countUnreadDms() {
+  if (!user) return 0;
   const myKey = user.key || keyOf(user.name);
-  if (peerKey === myKey) return;
-  activeChatPeer = peerKey;
-  clearChatDrafts();
-  $("dmBg").classList.add("open");
-  await markThreadRead(peerKey);
-  renderChatUI();
-};
-
-function clearChatDrafts() {
-  replyDraft = null;
-  editDraft = null;
-  $("replyBar").classList.remove("show");
-  $("dmSendBtn").textContent = "Send";
-  $("dmIn").placeholder = "Type a message...";
+  let total = 0;
+  Object.entries(dmMap).forEach(([tid, thread]) => {
+    if (!thread || typeof thread !== "object") return;
+    if (!tid.split("__").includes(myKey)) return;
+    Object.entries(thread).forEach(([mk, m]) => {
+      if (!m || isHiddenForMe(tid, mk, m)) return;
+      if (m.to === myKey && !m.read) total++;
+    });
+  });
+  return total;
 }
 
-async function markThreadRead(peerKey) {
+function updateDmBadge() {
+  const n = countUnreadDms();
+  const b = $("dmBadge");
+  b.textContent = n > 99 ? "99+" : n;
+  b.classList.toggle("show", n > 0);
+}
+
+async function markThreadAsSeen(peerKey) {
   if (!user || !peerKey) return;
   const myKey = user.key || keyOf(user.name);
   const tid = threadIdOf(myKey, peerKey);
   const thread = dmMap[tid];
-  if (!thread) return;
-  const updates = {};
-  Object.entries(thread).forEach(([mk, m]) => {
-    if (m && m.to === myKey && !m.read && !isHiddenForMe(tid, mk, m)) updates[mk + "/read"] = true;
-  });
-  if (Object.keys(updates).length) {
-    await fetch(DB + "/dms/" + tid + ".json", { method: "PATCH", body: JSON.stringify(updates) }).catch(() => {});
-    Object.keys(updates).forEach(p => { const mk = p.split("/")[0]; if (dmMap[tid][mk]) dmMap[tid][mk].read = true; });
-    updateUnreadBadge();
+  if (!thread || typeof thread !== "object") return;
+  let changed = false;
+  for (const [mk, m] of Object.entries(thread)) {
+    if (m && m.to === myKey && !m.read) {
+      m.read = true;
+      m.seenAt = Date.now();
+      changed = true;
+      fbReq(`dms/${tid}/${mk}`, "PATCH", { read: true, seenAt: m.seenAt });
+    }
   }
+  if (changed) updateDmBadge();
 }
 
-function updateUnreadBadge() {
-  if (!user) { $("dmNavBtn").style.display = "none"; return; }
-  $("dmNavBtn").style.display = "inline-flex";
+function openDmModal() {
+  if (!user) { openAuth(); return; }
+  $("accMenu").classList.remove("show");
+  activeChatPeer = null;
+  replyDraft = null;
+  $("replyBar").classList.remove("show");
+  $("chatBox").classList.remove("in-chat");
+  $("chatBox").classList.add("list-only");
+  $("dmBg").classList.add("open");
+  renderChatThreads();
+  renderChatMessages();
+}
+
+function openDmWith(peerKey) {
+  if (!user) { openAuth(); return; }
   const myKey = user.key || keyOf(user.name);
-  const unreadSenders = new Set();
-  Object.entries(dmMap).forEach(([tid, thread]) => {
-    if (!thread) return;
-    Object.entries(thread).forEach(([mk, m]) => {
-      if (m && m.to === myKey && !m.read && m.from && !isHiddenForMe(tid, mk, m)) unreadSenders.add(m.from);
-    });
-  });
-  const count = unreadSenders.size;
-  $("dmBadge").textContent = count;
-  $("dmBadge").classList.toggle("show", count > 0);
+  if (!peerKey || peerKey === myKey) return;
+  activeChatPeer = peerKey;
+  replyDraft = null;
+  $("replyBar").classList.remove("show");
+  $("chatBox").classList.remove("list-only");
+  $("chatBox").classList.add("in-chat");
+  $("dmBg").classList.add("open");
+  markThreadAsSeen(peerKey);
+  renderChatThreads();
+  renderChatMessages();
+  setTimeout(() => $("dmIn").focus(), 80);
 }
 
-function renderChatUI() {
+$("dmNavBtn").onclick = openDmModal;
+$("clsDm").onclick = () => { $("dmBg").classList.remove("open"); activeChatPeer = null; };
+$("clsDmMobile").onclick = () => { $("dmBg").classList.remove("open"); activeChatPeer = null; };
+$("backChatListBtn").onclick = () => {
+  activeChatPeer = null;
+  $("chatBox").classList.remove("in-chat");
+  $("chatBox").classList.add("list-only");
+  renderChatThreads();
+};
+$("chatUserSrch").oninput = renderChatThreads;
+
+function renderChatThreads() {
   if (!user) return;
   const myKey = user.key || keyOf(user.name);
   const q = ($("chatUserSrch").value || "").trim().toLowerCase();
+  const box = $("chatThreads");
+  box.innerHTML = "";
 
-  const allKeys = new Set(["proxy_cm", ...Object.keys(usersMap)]);
-  Object.keys(dmMap).forEach(tid => {
-    const parts = tid.split("__");
-    if (parts.includes(myKey)) parts.forEach(p => { if (p) allKeys.add(p); });
-  });
-  allKeys.delete(myKey);
-
-  let peerArr = [...allKeys].filter(pk => !q || getUserNameByKey(pk).toLowerCase().includes(q) || pk.includes(q));
-  peerArr.sort((a, b) => {
-    const rank = k => k === "proxy_cm" ? 0 : ((adminMap[k] || (usersMap[k] && usersMap[k].isAdmin)) ? 1 : 2);
-    const rDiff = rank(a) - rank(b);
-    return rDiff !== 0 ? rDiff : getUserNameByKey(a).localeCompare(getUserNameByKey(b));
+  const keys = Object.keys(usersMap).filter(k => k !== myKey && usersMap[k] && usersMap[k].name);
+  keys.sort((a, b) => {
+    const aAdm = (a === "proxy_cm" || adminMap[a]) ? 1 : 0;
+    const bAdm = (b === "proxy_cm" || adminMap[b]) ? 1 : 0;
+    if (bAdm !== aAdm) return bAdm - aAdm;
+    return (usersMap[a].name || "").localeCompare(usersMap[b].name || "");
   });
 
-  $("chatThreads").innerHTML = peerArr.length ? peerArr.map(pk => {
-    const isA = !!(pk === "proxy_cm" || adminMap[pk] || (usersMap[pk] && usersMap[pk].isAdmin));
-    const uObj = usersMap[pk] || {};
-    const dName = getUserNameByKey(pk);
-    const tid = threadIdOf(myKey, pk);
-    const visibleMsgs = dmMap[tid] ? Object.entries(dmMap[tid]).filter(([mk, m]) => m && !isHiddenForMe(tid, mk, m)) : [];
-    const last = visibleMsgs.length ? visibleMsgs[visibleMsgs.length - 1][1] : null;
-    const unreadCnt = visibleMsgs.filter(([, m]) => m.to === myKey && !m.read).length;
-    const avHtml = uObj.pfp ? `<img class="th-av ${isA ? "gold-th" : ""}" src="${uObj.pfp}">` : `<div class="th-av ${isA ? "gold-th" : ""}">${dName.charAt(0).toUpperCase()}</div>`;
-    return `<div class="th-item ${isA ? "adm-th" : ""} ${activeChatPeer === pk ? "act" : ""}" onclick="openChatWith('${pk}')">
-      <div class="th-left">${avHtml}<div style="min-width:0"><div class="th-name ${isA ? "gold-txt" : ""}">${isA ? "[Admin] " : ""}${dName}</div><div class="th-last">${last ? last.txt : (pk === "proxy_cm" ? "Permanent Admin" : (isA ? "Admin" : "Tap to chat"))}</div></div></div>
-      ${unreadCnt ? `<span class="th-unread">${unreadCnt}</span>` : ""}
-    </div>`;
-  }).join("") : '<div style="padding:14px;color:#71717a;font-size:.8rem">No user found.</div>';
+  keys.forEach(k => {
+    const u = usersMap[k];
+    if (q && !u.name.toLowerCase().includes(q) && !k.includes(q)) return;
+    const isUAdm = !!(adminMap[k] || k === "proxy_cm");
+    const online = isOnline(u);
+    const tid = threadIdOf(myKey, k);
+    const thread = dmMap[tid] || {};
+    let unread = 0, lastTxt = online ? "Online now" : "Offline";
+    Object.entries(thread).forEach(([mk, m]) => {
+      if (!m || isHiddenForMe(tid, mk, m)) return;
+      if (m.to === myKey && !m.read) unread++;
+      lastTxt = (m.from === myKey ? "You: " : "") + (m.text || "");
+    });
 
-  if (!activeChatPeer) {
-    $("chatPeerName").textContent = "Select a user from list";
-    $("chatPeerSub").textContent = "Admins are pinned at the top";
-    $("chatMsgs").innerHTML = '<div style="margin:auto;color:#71717a;font-size:.86rem;text-align:center">Tap any Admin or User to start chatting!</div>';
+    const item = document.createElement("div");
+    item.className = "th-item" + (isUAdm ? " adm-th" : "") + (activeChatPeer === k ? " act" : "");
+    item.innerHTML = `
+      <div class="th-left">
+        <div class="av-wrap">
+          ${u.pfp ? `<img class="th-av ${isUAdm ? 'gold-th' : ''}" src="${u.pfp}" alt="">` : `<div class="th-av ${isUAdm ? 'gold-th' : ''}">${u.name[0].toUpperCase()}</div>`}
+          <span class="st-dot ${online ? 'on' : 'off'}" title="${online ? 'Online' : 'Offline'}"></span>
+        </div>
+        <div style="min-width:0">
+          <div class="th-name ${isUAdm ? 'gold-txt' : ''}">${k === 'proxy_cm' ? '[Permanent Admin] ' : (isUAdm ? '[Admin] ' : '')}${u.name}</div>
+          <div class="th-last">${lastTxt}</div>
+        </div>
+      </div>
+      ${unread > 0 ? `<span class="th-unread">${unread}</span>` : ''}`;
+    item.onclick = () => openDmWith(k);
+    box.appendChild(item);
+  });
+
+  if (!box.children.length) {
+    box.innerHTML = `<div style="padding:18px;text-align:center;color:#a1a1aa;font-size:.82rem">No users found.</div>`;
+  }
+}
+
+function renderChatMessages() {
+  const box = $("chatMsgs");
+  if (!user || !activeChatPeer || !usersMap[activeChatPeer]) {
+    $("chatPeerName").textContent = "Select a user";
+    $("chatPeerSub").textContent = "Tap any profile from the list to chat";
+    box.innerHTML = `<div style="margin:auto;color:#a1a1aa;font-size:.86rem">Select a user to view messages.</div>`;
     return;
   }
 
-  const peerIsAdm = !!(activeChatPeer === "proxy_cm" || adminMap[activeChatPeer]);
-  $("chatPeerName").textContent = (peerIsAdm ? "[Admin] " : "") + getUserNameByKey(activeChatPeer);
-  $("chatPeerSub").textContent = activeChatPeer === "proxy_cm" ? "Permanent Admin" : (peerIsAdm ? "Admin" : "Vault Member");
-  const tid = threadIdOf(myKey, activeChatPeer);
-  const msgs = dmMap[tid] ? Object.entries(dmMap[tid]).filter(([mk, m]) => m && !isHiddenForMe(tid, mk, m)) : [];
-  $("chatMsgs").innerHTML = msgs.length ? msgs.map(([mk, m]) => {
-    const isMe = m.from === myKey;
-    const safeTxt = (m.txt || "").replace(/</g, "&lt;");
-    const safeRep = m.replyTo ? m.replyTo.replace(/</g, "&lt;") : "";
-    const editedTag = m.edited ? ' <span style="font-size:.68rem;font-style:italic;opacity:.8">— edited</span>' : "";
-    return `<div class="bubble ${isMe ? "me" : "them"}">
-      ${safeRep ? `<div class="b-reply-quote">${safeRep}</div>` : ""}
-      <div>${safeTxt}${editedTag}</div>
-      <div class="b-meta">
-        <span>${m.t || ""}</span>
-        <div class="b-acts">
-          <span class="b-act-btn" onclick="setReply('${tid}','${mk}')">Reply</span>
-          ${isMe ? `<span class="b-act-btn" onclick="startEditMsg('${tid}','${mk}')">Edit</span>` : ""}
-          <span class="b-act-btn del" onclick="delMsg('${tid}','${mk}')">Delete</span>
-        </div>
-      </div>
-    </div>`;
-  }).join("") : '<div style="margin:auto;color:#71717a;font-size:.85rem">Say hi! Start your direct conversation.</div>';
-  $("chatMsgs").scrollTop = $("chatMsgs").scrollHeight;
-}
-window.setReply = (tid, mk) => {
-  const m = dmMap[tid] && dmMap[tid][mk]; if (!m) return;
-  editDraft = null; replyDraft = m.txt || "";
-  $("replyPreview").textContent = "Replying to: " + replyDraft.slice(0, 42);
-  $("replyBar").classList.add("show"); $("dmSendBtn").textContent = "Send"; $("dmIn").focus();
-};
+  const peer = usersMap[activeChatPeer];
+  const online = isOnline(peer);
+  $("chatPeerName").innerHTML = `${peer.name} <span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:5px;background:${online ? '#22c55e' : '#09090b'};border:1px solid ${online ? '#22c55e' : '#71717a'}"></span>`;
+  $("chatPeerSub").textContent = online ? "Online • Active now" : "Offline";
+  $("chatPeerSub").style.color = online ? "#4ade80" : "#a1a1aa";
 
-window.startEditMsg = (tid, mk) => {
-  const m = dmMap[tid] && dmMap[tid][mk]; if (!m) return;
-  replyDraft = null; editDraft = { tid, mk };
-  $("replyPreview").textContent = "Editing: " + (m.txt || "").slice(0, 40);
-  $("replyBar").classList.add("show"); $("dmIn").value = m.txt || ""; $("dmSendBtn").textContent = "Save"; $("dmIn").focus();
-};
-
-window.delMsg = async (tid, mk) => {
-  const m = dmMap[tid] && dmMap[tid][mk]; if (!m || !user) return;
   const myKey = user.key || keyOf(user.name);
-  const isSender = m.from === myKey;
-  const mode = await askInstagramDelete(isSender);
-  if (!mode) return;
+  const tid = threadIdOf(myKey, activeChatPeer);
+  const thread = dmMap[tid] || {};
+  box.innerHTML = "";
 
-  if (mode === "everyone" && isSender) {
-    if (dmMap[tid]) delete dmMap[tid][mk];
-    if (editDraft && editDraft.mk === mk) { clearChatDrafts(); $("dmIn").value = ""; }
-    renderChatUI();
-    await fetch(DB + "/dms/" + tid + "/" + mk + ".json", { method: "DELETE" });
-  } else if (mode === "me") {
-    hiddenDmMap[tid + "_" + mk + "_" + myKey] = true;
-    localStorage.setItem("pcm_hidden_dms", JSON.stringify(hiddenDmMap));
-    if (!dmMap[tid][mk].hiddenFor) dmMap[tid][mk].hiddenFor = {};
-    dmMap[tid][mk].hiddenFor[myKey] = true;
-    if (editDraft && editDraft.mk === mk) { clearChatDrafts(); $("dmIn").value = ""; }
-    renderChatUI();
-    await fetch(DB + "/dms/" + tid + "/" + mk + "/hiddenFor/" + myKey + ".json", { method: "PUT", body: "true" });
+  const msgs = Object.entries(thread).filter(([mk, m]) => m && !isHiddenForMe(tid, mk, m));
+  if (!msgs.length) {
+    box.innerHTML = `<div style="margin:auto;color:#a1a1aa;font-size:.84rem">Say hi! Start your direct conversation.</div>`;
+    return;
+  }
+
+  let lastSentKey = null;
+  msgs.forEach(([mk, m]) => { if (m.from === myKey) lastSentKey = mk; });
+
+  msgs.forEach(([mk, m]) => {
+    const isMe = m.from === myKey;
+    const b = document.createElement("div");
+    b.className = "bubble " + (isMe ? "me" : "them");
+    const seenHtml = (isMe && mk === lastSentKey)
+      ? `<span class="seen-tag">${m.read ? "Seen" : "Sent"}</span>`
+      : "";
+    b.innerHTML = `
+      ${m.replyTo ? `<div class="b-reply-quote">${m.replyTo}</div>` : ''}
+      <div>${m.text}</div>
+      <div class="b-meta">
+        <span>${m.time || ""} ${seenHtml}</span>
+        <span class="b-acts">
+          <span class="b-act-btn rep-btn">Reply</span>
+          <span class="b-act-btn del del-msg-btn">Delete</span>
+        </span>
+      </div>`;
+    b.querySelector(".rep-btn").onclick = () => {
+      replyDraft = `${isMe ? user.name : peer.name}: ${(m.text || "").slice(0, 45)}`;
+      $("replyPreview").textContent = "Replying to " + replyDraft;
+      $("replyBar").classList.add("show");
+      $("dmIn").focus();
+    };
+    b.querySelector(".del-msg-btn").onclick = async () => {
+      const choice = await askInstagramDelete(isMe);
+      if (choice === "everyone" && isMe) {
+        await fbReq(`dms/${tid}/${mk}`, "DELETE");
+        syncFast();
+      } else if (choice === "me") {
+        hiddenDmMap[tid + "_" + mk + "_" + myKey] = true;
+        localStorage.setItem("pcm_hidden_dms", JSON.stringify(hiddenDmMap));
+        await fbReq(`dms/${tid}/${mk}/hiddenFor`, "PATCH", { [myKey]: true });
+        renderChatMessages();
+        renderChatThreads();
+        updateDmBadge();
+      }
+    };
+    box.appendChild(b);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+
+$("cancelReply").onclick = () => { replyDraft = null; $("replyBar").classList.remove("show"); };
+
+async function sendDirectMessage() {
+  if (!user || !activeChatPeer) return;
+  const txt = ($("dmIn").value || "").trim();
+  if (!txt) return;
+  const myKey = user.key || keyOf(user.name);
+  const tid = threadIdOf(myKey, activeChatPeer);
+  const msgObj = {
+    from: myKey,
+    fromName: user.name,
+    to: activeChatPeer,
+    toName: (usersMap[activeChatPeer] && usersMap[activeChatPeer].name) || activeChatPeer,
+    text: txt,
+    replyTo: replyDraft || "",
+    read: false,
+    time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    ts: Date.now()
+  };
+  $("dmIn").value = "";
+  replyDraft = null;
+  $("replyBar").classList.remove("show");
+  if (!dmMap[tid]) dmMap[tid] = {};
+  dmMap[tid]["temp_" + Date.now()] = msgObj;
+  renderChatMessages();
+  await fbReq(`dms/${tid}`, "POST", msgObj);
+  syncFast();
+}
+$("dmSendBtn").onclick = sendDirectMessage;
+$("dmIn").onkeydown = e => { if (e.key === "Enter") sendDirectMessage(); };
+function openPreview(key, focusComment = false) {
+  const it = pics.find(p => p.key === key);
+  if (!it) return;
+  const src = getPicSrc(it);
+  const node = it._node || "pics";
+  const au = resolveAuthor(it);
+
+  $("pvMediaWrap").innerHTML = `<img src="${src}" alt="Preview">`;
+  $("pvTitle").textContent = it.title || "Untitled";
+  $("pvBy").textContent = "@" + au.name;
+  $("pvBy").onclick = () => { $("pvBg").classList.remove("open"); openProfile(au.key); };
+
+  const liked = !!likedMap[key];
+  $("pvLikeBtn").textContent = `${liked ? "Liked" : "Like"} (${it.likes || 0})`;
+  $("pvLikeBtn").onclick = () => toggleLike(key);
+  $("pvDlBtn").onclick = () => downloadMedia(src, (it.title || "proxy-cm-hd") + ".jpg");
+
+  const cBox = $("cmtList");
+  cBox.innerHTML = "";
+  const cmts = it.comments ? Object.entries(it.comments) : [];
+  if (!cmts.length) {
+    cBox.innerHTML = `<div style="color:#a1a1aa;font-size:.8rem;text-align:center;padding:18px">No comments yet. Be the first!</div>`;
+  } else {
+    const myKey = user ? (user.key || keyOf(user.name)) : "";
+    cmts.forEach(([ck, cm]) => {
+      if (!cm) return;
+      const canDel = isAdm() || (myKey && (cm.byKey === myKey || keyOf(cm.by) === myKey));
+      const row = document.createElement("div");
+      row.className = "cmt-item";
+      row.innerHTML = `<div><strong style="color:#fca5a5">${cm.by || "Member"}:</strong> ${cm.text || ""}</div>${canDel ? '<span style="color:#f87171;cursor:pointer;font-weight:700">X</span>' : ''}`;
+      if (canDel) {
+        row.querySelector("span").onclick = async () => {
+          await fbReq(`${node}/${key}/comments/${ck}`, "DELETE");
+          await syncPics(true);
+          openPreview(key, false);
+        };
+      }
+      cBox.appendChild(row);
+    });
+  }
+
+  $("cmtSend").onclick = async () => {
+    if (!user) { $("pvBg").classList.remove("open"); openAuth(); return; }
+    const txt = ($("cmtIn").value || "").trim();
+    if (!txt) return;
+    $("cmtIn").value = "";
+    const myKey = user.key || keyOf(user.name);
+    await fbReq(`${node}/${key}/comments`, "POST", { by: user.name, byKey: myKey, text: txt, ts: Date.now() });
+    await syncPics(true);
+    openPreview(key, false);
+  };
+  $("cmtIn").onkeydown = e => { if (e.key === "Enter") $("cmtSend").click(); };
+
+  $("pvBg").dataset.key = key;
+  $("pvBg").classList.add("open");
+  if (focusComment) setTimeout(() => $("cmtIn").focus(), 100);
+}
+$("clsPv").onclick = () => { $("pvBg").classList.remove("open"); $("pvBg").dataset.key = ""; };
+
+async function toggleLike(key) {
+  const it = pics.find(p => p.key === key);
+  if (!it) return;
+  const node = it._node || "pics";
+  const liked = !!likedMap[key];
+  const nextLikes = Math.max(0, (it.likes || 0) + (liked ? -1 : 1));
+  if (liked) delete likedMap[key];
+  else likedMap[key] = true;
+  localStorage.setItem("pcm_likes", JSON.stringify(likedMap));
+  it.likes = nextLikes;
+  renderGrid();
+  if ($("pvBg").classList.contains("open") && $("pvBg").dataset.key === key) {
+    $("pvLikeBtn").textContent = `${likedMap[key] ? "Liked" : "Like"} (${nextLikes})`;
+  }
+  await fbReq(`${node}/${key}`, "PATCH", { likes: nextLikes });
+}
+
+function downloadMedia(src, filename) {
+  const a = document.createElement("a");
+  a.href = src;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function openAuth() {
+  $("mErr").textContent = "";
+  $("uIn").value = "";
+  $("pIn").value = "";
+  $("mbg").classList.add("open");
+}
+$("clsM").onclick = () => $("mbg").classList.remove("open");
+
+async function handleAuth(isReg) {
+  const rawName = ($("uIn").value || "").trim();
+  const pass = ($("pIn").value || "").trim();
+  if (!rawName || !pass) { $("mErr").textContent = "Enter both username and password."; return; }
+  const uk = keyOf(rawName);
+  if (!uk) { $("mErr").textContent = "Invalid username."; return; }
+
+  const freshUsers = (await fbReq("users")) || {};
+  const freshAdmins = (await fbReq("admins")) || { proxy_cm: true };
+
+  if (uk === "proxy_cm") {
+    if (pass !== PERM_ADMIN_PASS) { $("mErr").textContent = "Wrong Permanent Admin password."; return; }
+    const pfpVal = (freshUsers.proxy_cm && freshUsers.proxy_cm.pfp) || "";
+    await fbReq("users/proxy_cm", "PATCH", { name: "ProXy CM", pass: PERM_ADMIN_PASS, pfp: pfpVal, lastSeen: Date.now() });
+    await fbReq("admins", "PATCH", { proxy_cm: true });
+    user = { name: "ProXy CM", key: "proxy_cm", isAdmin: true };
+    localStorage.setItem("pcm_user", JSON.stringify(user));
+    $("mbg").classList.remove("open");
+    addLog("logged in as Permanent Admin");
+    syncFast();
+    return;
+  }
+
+  if (isReg) {
+    if (freshUsers[uk]) { $("mErr").textContent = "Username already exists. Please Login."; return; }
+    await fbReq("users/" + uk, "PUT", { name: rawName, pass, pfp: "", lastSeen: Date.now() });
+    user = { name: rawName, key: uk, isAdmin: !!freshAdmins[uk] };
+    localStorage.setItem("pcm_user", JSON.stringify(user));
+    $("mbg").classList.remove("open");
+    addLog("created a new account");
+    syncFast();
+  } else {
+    const existing = freshUsers[uk];
+    if (!existing) { $("mErr").textContent = "Account not found. Click Create Account."; return; }
+    if (existing.pass !== pass) { $("mErr").textContent = "Incorrect password."; return; }
+    await fbReq("users/" + uk, "PATCH", { lastSeen: Date.now() });
+    user = { name: existing.name || rawName, key: uk, isAdmin: !!freshAdmins[uk] };
+    localStorage.setItem("pcm_user", JSON.stringify(user));
+    $("mbg").classList.remove("open");
+    addLog("logged in");
+    syncFast();
+  }
+}
+$("logBtn").onclick = () => handleAuth(false);
+$("regBtn").onclick = () => handleAuth(true);
+
+$("editProfBtn").onclick = () => {
+  if (!user) return;
+  const myKey = user.key || keyOf(user.name);
+  const u = usersMap[myKey] || {};
+  editDraft = null;
+  $("editErr").textContent = "";
+  $("editNameIn").value = u.name || user.name;
+  $("editLimitInfo").textContent = "Update your display name or profile picture:";
+  $("editProfBg").classList.add("open");
+};
+$("clsEditProf").onclick = () => $("editProfBg").classList.remove("open");
+$("editDpPick").onclick = () => $("editDpIn").click();
+$("editDpIn").onchange = async () => {
+  const f = $("editDpIn").files[0];
+  if (f) {
+    editDraft = await compressImage(f, 320, 0.85);
+    $("editDpPick").textContent = "Photo Selected: " + f.name;
   }
 };
+$("saveProfBtn").onclick = async () => {
+  if (!user) return;
+  const myKey = user.key || keyOf(user.name);
+  const newName = ($("editNameIn").value || "").trim();
+  if (!newName) { $("editErr").textContent = "Display name cannot be empty."; return; }
+  const patch = { name: newName };
+  if (editDraft) patch.pfp = editDraft;
+  await fbReq("users/" + myKey, "PATCH", patch);
+  user.name = newName;
+  localStorage.setItem("pcm_user", JSON.stringify(user));
+  $("editProfBg").classList.remove("open");
+  addLog("updated profile");
+  await syncFast();
+  openProfile(myKey);
+};
 
-window.openOwnerMonitor = () => {
+function openOwnerMonitor() {
   if (!isMaster()) return;
-  $("admBg").classList.remove("open");
+  $("accMenu").classList.remove("show");
+  activeMonTid = null;
+  $("monBox").classList.remove("in-chat");
+  $("monBox").classList.add("list-only");
   $("ownerMonitorBg").classList.add("open");
+  renderOwnerMonitor();
+}
+$("clsMon").onclick = () => $("ownerMonitorBg").classList.remove("open");
+$("clsMonMobile").onclick = () => $("ownerMonitorBg").classList.remove("open");
+$("backMonListBtn").onclick = () => {
+  activeMonTid = null;
+  $("monBox").classList.remove("in-chat");
+  $("monBox").classList.add("list-only");
   renderOwnerMonitor();
 };
 
 function renderOwnerMonitor() {
-  if (!isMaster()) return;
-  const threads = Object.entries(dmMap).filter(([, obj]) => obj && Object.keys(obj).length);
-  $("monThreads").innerHTML = threads.length ? threads.map(([tid, obj]) => {
-    const [u1, u2] = tid.split("__");
-    const n1 = getUserNameByKey(u1), n2 = getUserNameByKey(u2);
-    const arr = Object.values(obj).filter(Boolean);
-    const last = arr[arr.length - 1];
-    return `<div class="th-item ${activeMonTid === tid ? "act" : ""}" onclick="selectMonThread('${tid}')">
-      <div style="min-width:0"><div class="th-name gold-txt">${n1} &amp; ${n2}</div><div class="th-last">${last ? last.txt : ""}</div></div>
-      <span style="font-size:.7rem;color:#fca5a5">${arr.length}</span>
-    </div>`;
-  }).join("") : '<div style="padding:14px;color:#71717a;font-size:.8rem">No user conversations yet.</div>';
+  const thBox = $("monThreads");
+  const msgBox = $("monMsgs");
+  thBox.innerHTML = "";
+  const tids = Object.keys(dmMap || {});
+  if (!tids.length) {
+    thBox.innerHTML = `<div style="padding:18px;text-align:center;color:#a1a1aa;font-size:.82rem">No user chats yet.</div>`;
+    msgBox.innerHTML = "";
+    return;
+  }
+  tids.forEach(tid => {
+    const [a, b] = tid.split("__");
+    const nameA = (usersMap[a] && usersMap[a].name) || a;
+    const nameB = (usersMap[b] && usersMap[b].name) || b;
+    const div = document.createElement("div");
+    div.className = "th-item" + (activeMonTid === tid ? " act" : "");
+    div.innerHTML = `<div class="th-name" style="color:#fbbf24">${nameA} &harr; ${nameB}</div>`;
+    div.onclick = () => {
+      activeMonTid = tid;
+      $("monBox").classList.remove("list-only");
+      $("monBox").classList.add("in-chat");
+      renderOwnerMonitor();
+    };
+    thBox.appendChild(div);
+  });
 
   if (!activeMonTid || !dmMap[activeMonTid]) {
     $("monTitle").textContent = "Owner Chat Monitor";
-    $("monMsgs").innerHTML = '<div style="margin:auto;color:#71717a;font-size:.85rem">Select any conversation on the left to inspect messages.</div>';
+    msgBox.innerHTML = `<div style="margin:auto;color:#a1a1aa;font-size:.84rem">Select a conversation to inspect.</div>`;
     return;
   }
-  const [u1, u2] = activeMonTid.split("__");
-  $("monTitle").textContent = `${getUserNameByKey(u1)} & ${getUserNameByKey(u2)}`;
-  const msgs = Object.entries(dmMap[activeMonTid]).filter(([, m]) => m);
-  $("monMsgs").innerHTML = msgs.map(([mk, m]) => {
-    const isFirst = m.from === u1;
-    const safeTxt = (m.txt || "").replace(/</g, "&lt;");
-    return `<div class="bubble ${isFirst ? "me" : "them"}">
-      <div class="b-sender-tag">${getUserNameByKey(m.from)}</div>
-      <div>${safeTxt} ${m.edited ? '<span style="font-size:.66rem;opacity:.75">— edited</span>' : ""}</div>
-      <div class="b-meta"><span>${m.t || ""}</span><span class="b-act-btn del" onclick="ownerDelMsg('${activeMonTid}','${mk}')">Delete</span></div>
-    </div>`;
-  }).join("");
-  $("monMsgs").scrollTop = $("monMsgs").scrollHeight;
+  const [a, b] = activeMonTid.split("__");
+  $("monTitle").textContent = `${(usersMap[a] && usersMap[a].name) || a} & ${(usersMap[b] && usersMap[b].name) || b}`;
+  msgBox.innerHTML = "";
+  Object.values(dmMap[activeMonTid]).forEach(m => {
+    if (!m) return;
+    const d = document.createElement("div");
+    d.className = "bubble them";
+    d.innerHTML = `<div class="b-sender-tag">${m.fromName || m.from} &rarr; ${m.toName || m.to}</div><div>${m.text}</div><div class="b-meta"><span>${m.time || ""}</span></div>`;
+    msgBox.appendChild(d);
+  });
 }
-
-window.selectMonThread = tid => { activeMonTid = tid; renderOwnerMonitor(); };
-window.ownerDelMsg = async (tid, mk) => {
-  if (!isMaster() || !(await askCenterConfirm("Owner Delete?", "Permanently remove this message from both users?"))) return;
-  if (dmMap[tid]) delete dmMap[tid][mk];
-  renderOwnerMonitor();
-  await fetch(DB + "/dms/" + tid + "/" + mk + ".json", { method: "DELETE" });
-};
-$("cancelReply").onclick = () => { if (editDraft) $("dmIn").value = ""; clearChatDrafts(); };
-
-$("dmSendBtn").onclick = async () => {
-  if (!user || !activeChatPeer) return;
-  const txt = $("dmIn").value.trim(); if (!txt) return;
-
-  if (editDraft) {
-    const { tid, mk } = editDraft;
-    $("dmIn").value = ""; clearChatDrafts();
-    if (dmMap[tid] && dmMap[tid][mk]) { dmMap[tid][mk].txt = txt; dmMap[tid][mk].edited = true; }
-    renderChatUI();
-    await fetch(DB + "/dms/" + tid + "/" + mk + ".json", { method: "PATCH", body: JSON.stringify({ txt, edited: true }) });
-    return;
-  }
-
-  const myKey = user.key || keyOf(user.name);
-  const tid = threadIdOf(myKey, activeChatPeer);
-  const t = new Date().toLocaleTimeString("en-IN", { hour12: true, hour: "2-digit", minute: "2-digit" });
-  const payload = { from: myKey, fromName: user.name, to: activeChatPeer, txt, t, read: false };
-  if (replyDraft) payload.replyTo = replyDraft;
-  $("dmIn").value = ""; clearChatDrafts();
-  if (!dmMap[tid]) dmMap[tid] = {};
-  dmMap[tid]["tmp_" + Date.now()] = payload;
-  renderChatUI();
-  await fetch(DB + "/dms/" + tid + ".json", { method: "POST", body: JSON.stringify(payload) });
-  await load();
-};
-
-$("dmIn").onkeydown = e => { if (e.key === "Enter") $("dmSendBtn").click(); };
-$("chatUserSrch").oninput = renderChatUI;
-$("dmNavBtn").onclick = () => { $("dmBg").classList.add("open"); renderChatUI(); };
-$("clsDm").onclick = () => { clearChatDrafts(); $("dmBg").classList.remove("open"); };
-$("clsDmMobile").onclick = () => { clearChatDrafts(); $("dmBg").classList.remove("open"); };
-$("clsMon").onclick = () => $("ownerMonitorBg").classList.remove("open");
-$("clsMonMobile").onclick = () => $("ownerMonitorBg").classList.remove("open");
-
-$("editProfBtn").onclick = () => {
-  if (!user) return;
-  const uk = user.key || keyOf(user.name), uObj = usersMap[uk] || {};
-  $("editNameIn").value = user.name; $("editDpIn").value = ""; $("editDpPick").textContent = "Choose Profile Photo from Gallery"; $("editErr").textContent = "";
-  const used = (uObj.editDate === todayStr()) ? (uObj.editCount || 0) : 0;
-  $("editLimitInfo").textContent = isAdm() ? "Admin Privilege: Unlimited profile edits." : `Daily Limit: ${Math.max(0, 2 - used)} of 2 edits left today.`;
-  $("editProfBg").classList.add("open");
-};
-$("editDpPick").onclick = () => $("editDpIn").click();
-$("editDpIn").onchange = function() { const f = this.files.item(0); if (f) $("editDpPick").textContent = "Selected: " + f.name; };
-$("clsEditProf").onclick = () => $("editProfBg").classList.remove("open");
-
-$("saveProfBtn").onclick = async () => {
-  if (!user) return;
-  const uk = user.key || keyOf(user.name), uObj = usersMap[uk] || {}, newName = $("editNameIn").value.trim(), dpFile = $("editDpIn").files.item(0);
-  if (!newName) { $("editErr").textContent = "Name cannot be empty!"; return; }
-  const usedToday = (uObj.editDate === todayStr()) ? (uObj.editCount || 0) : 0;
-  if (!isAdm() && usedToday >= 2) { $("editErr").textContent = "Daily limit reached!"; return; }
-  $("saveProfBtn").textContent = "Saving...";
-  const updates = { name: newName };
-  if (!isAdm()) { updates.editDate = todayStr(); updates.editCount = usedToday + 1; }
-  if (dpFile) updates.pfp = await hd(dpFile, 400);
-  await fetch(DB + "/users/" + uk + ".json", { method: "PATCH", body: JSON.stringify(updates) });
-  user.name = newName; user.key = uk; localStorage.setItem("pcm_user", JSON.stringify(user));
-  await addLog("Profile Edited", `${newName} updated profile`);
-  $("saveProfBtn").textContent = "Save Changes"; $("editProfBg").classList.remove("open"); $("msg").textContent = "Profile updated!";
-  await load();
-};
-
-function syncUI() {
+async function openAdminPanel() {
+  if (!isAdm()) return;
   $("accMenu").classList.remove("show");
-  updateUnreadBadge();
-  if (user) {
-    const uk = user.key || keyOf(user.name);
-    $("accBtn").textContent = (user.isAdmin ? "[Admin] " : "") + user.name + " v";
-    $("accBtn").classList.toggle("on", !!user.isAdmin);
-    $("pfp").classList.toggle("adm", !!user.isAdmin);
-    let mHtml = '<button type="button" id="profOpt">My Profile</button><button type="button" id="inboxOpt">All Users &amp; Messages</button>';
-    if (isMaster()) mHtml += '<button type="button" id="ownerMonOpt" style="color:#fbbf24">All User Chats (Owner)</button>';
-    if (user.isAdmin) {
-      mHtml += '<button type="button" id="dashOpt" style="color:#f59e0b">Admin Panel</button>';
-      if (!isMaster()) mHtml += '<button type="button" id="unAdmOpt" style="color:#f59e0b">Logout with Admin</button>';
-    } else mHtml += '<button type="button" id="admOpt" style="color:#f59e0b">Admin Login</button>';
-    mHtml += '<button type="button" id="outOpt">Logout</button>';
-    $("accMenu").innerHTML = mHtml;
+  $("admBg").classList.add("open");
+  await renderAdminPanel();
+}
+$("clsAdm").onclick = () => $("admBg").classList.remove("open");
 
-    $("profOpt").onclick = () => openUserProfile(uk);
-    $("inboxOpt").onclick = () => { $("accMenu").classList.remove("show"); $("dmBg").classList.add("open"); renderChatUI(); };
-    if ($("ownerMonOpt")) $("ownerMonOpt").onclick = () => { $("accMenu").classList.remove("show"); openOwnerMonitor(); };
-    if ($("dashOpt")) $("dashOpt").onclick = openDash;
-    if ($("admOpt")) $("admOpt").onclick = async () => {
-      $("accMenu").classList.remove("show"); await getPasses();
-      if (prompt("Enter Admin Password:") === admPass) {
-        user.isAdmin = true; localStorage.setItem("pcm_user", JSON.stringify(user));
-        await fetch(DB + "/users/" + uk + "/isAdmin.json", { method: "PUT", body: "true" });
-        await addLog("Admin Linked", user.name + " became Admin via password");
-        $("msg").textContent = "Admin mode linked to " + user.name + "!"; load();
-      } else $("msg").textContent = "Wrong Admin Password!";
-    };
-    if ($("unAdmOpt")) $("unAdmOpt").onclick = async () => {
-      $("accMenu").classList.remove("show"); user.isAdmin = false; localStorage.setItem("pcm_user", JSON.stringify(user));
-      await fetch(DB + "/users/" + uk + "/isAdmin.json", { method: "PUT", body: "false" });
-      await addLog("Admin Unlinked", user.name + " left Admin mode");
-      $("msg").textContent = "Admin unlinked! Logged in as normal user."; load();
-    };
-    $("outOpt").onclick = () => { user = null; localStorage.removeItem("pcm_user"); $("msg").textContent = "Logged out!"; showView(null); syncUI(); draw(); };
-    $("upArea").innerHTML = '<button type="button" class="pick" id="pick">Choose Photo or Video from Gallery</button><input type="file" id="fin" accept="image/*,video/*" hidden><button type="button" class="save" id="save">Upload Media</button>';
-    $("pick").onclick = () => $("fin").click();
-    $("fin").onchange = function() { const f = this.files.item(0); if (f) $("pick").textContent = "Selected: " + f.name; };
-    $("save").onclick = uploadPic;
+async function renderAdminPanel() {
+  const logsObj = (await fbReq("logs")) || {};
+  const logEntries = Object.entries(logsObj).reverse();
+  const userEntries = Object.entries(usersMap);
+  const adminCount = Object.keys(adminMap).filter(k => adminMap[k]).length;
+
+  $("statGrid").innerHTML = `
+    <div class="scard"><div class="snum">${pics.length}</div><div class="slbl">Total Photos</div></div>
+    <div class="scard"><div class="snum">${userEntries.length}</div><div class="slbl">Total Users</div></div>
+    <div class="scard"><div class="snum">${adminCount}</div><div class="slbl">Admins</div></div>
+    <div class="scard"><div class="snum">${logEntries.length}</div><div class="slbl">Logs</div></div>`;
+
+  if (isMaster()) {
+    $("ownerOnlyArea").innerHTML = `<div style="margin-bottom:12px"><button type="button" class="save" style="width:100%;background:linear-gradient(135deg,#f59e0b,#b45309);color:#000" onclick="$('admBg').classList.remove('open');openOwnerMonitor()">Open Owner Chat Monitor</button></div>`;
   } else {
-    $("accBtn").textContent = "Login / Sign Up"; $("accBtn").classList.remove("on"); $("pfp").classList.remove("adm"); $("accMenu").innerHTML = "";
-    $("upArea").innerHTML = '<button type="button" class="save" id="needAcc">Login / Create Account to Upload</button>';
-    $("needAcc").onclick = () => { $("mErr").textContent = ""; $("mbg").classList.add("open"); };
+    $("ownerOnlyArea").innerHTML = `<div style="font-size:.78rem;color:#fbbf24;margin-bottom:10px;background:#1a0b10;padding:8px 10px;border-radius:9px;border:1px solid #f59e0b44">Only Permanent Admin (ProXy CM) can add/remove admins or delete user accounts.</div>`;
   }
-}
-$("logBtn").onclick = async () => {
-  const uName = $("uIn").value.trim(), uPass = $("pIn").value.trim(), uk = keyOf(uName);
-  if (!uName || !uPass) { $("mErr").textContent = "Enter both Username & Password!"; return; }
-  if (uk === "proxy_cm") {
-    await getPasses();
-    if (uPass === PERM_ADMIN_PASS || uPass === masterPass) {
-      user = { name: "ProXy CM", key: "proxy_cm", isAdmin: true };
-      localStorage.setItem("pcm_user", JSON.stringify(user));
-      await fetch(DB + "/users/proxy_cm.json", { method: "PATCH", body: JSON.stringify({ name: "ProXy CM", isAdmin: true }) });
-      await addLog("Permanent Admin Login", "ProXy CM logged in");
-      $("mbg").classList.remove("open"); $("msg").textContent = "Welcome back, Permanent Admin ProXy CM!";
-      syncUI(); load();
-    } else $("mErr").textContent = "Wrong Permanent Admin Password!";
-    return;
-  }
-  const dbUser = await (await fetch(DB + "/users/" + uk + ".json")).json();
-  if (!dbUser) $("mErr").textContent = "Account not found! Click Create Account.";
-  else if (dbUser.pass !== uPass) $("mErr").textContent = "Incorrect Password!";
-  else {
-    user = { name: dbUser.name, key: uk, isAdmin: !!(dbUser.isAdmin || adminMap[uk]) };
-    localStorage.setItem("pcm_user", JSON.stringify(user));
-    await addLog("User Login", dbUser.name + " logged in");
-    $("mbg").classList.remove("open"); $("msg").textContent = "Logged in as " + dbUser.name;
-    syncUI(); load();
-  }
-};
 
-$("regBtn").onclick = async () => {
-  const uName = $("uIn").value.trim(), uPass = $("pIn").value.trim(), uk = keyOf(uName);
-  if (!uName || !uPass) { $("mErr").textContent = "Enter both Username & Password!"; return; }
-  if (uk === "proxy_cm") { $("mErr").textContent = "Reserved! Use Login with Admin Password."; return; }
-  const exist = await (await fetch(DB + "/users/" + uk + ".json")).json();
-  if (exist) { $("mErr").textContent = "Username already exists!"; return; }
-  await fetch(DB + "/users/" + uk + ".json", { method: "PUT", body: JSON.stringify({ name: uName, pass: uPass, isAdmin: false }) });
-  user = { name: uName, key: uk, isAdmin: false }; localStorage.setItem("pcm_user", JSON.stringify(user));
-  await addLog("New Account", uName + " created an account");
-  $("mbg").classList.remove("open"); $("msg").textContent = "Account created! Welcome " + uName;
-  syncUI(); load();
-};
+  const uBox = $("uList");
+  uBox.innerHTML = "";
+  userEntries.forEach(([k, u]) => {
+    if (!u || !u.name) return;
+    const isPerm = k === "proxy_cm";
+    const isUAdm = !!(adminMap[k] || isPerm);
+    const row = document.createElement("div");
+    row.className = "uitem";
+    let btns = "";
+    if (isPerm) {
+      btns = `<span style="color:#fbbf24;font-weight:800">Permanent Admin</span>`;
+    } else if (isMaster()) {
+      btns = `
+        <button type="button" class="pick adm-tog-btn" style="padding:5px 9px;font-size:.74rem">${isUAdm ? "Remove Admin" : "Make Admin"}</button>
+        <button type="button" class="save del-u-btn" style="padding:5px 9px;font-size:.74rem;background:#7f1d1d">Delete All</button>`;
+    } else {
+      btns = `<span style="color:${isUAdm ? '#fbbf24' : '#a1a1aa'};font-size:.75rem">${isUAdm ? 'Admin' : 'Member'}</span>`;
+    }
+    row.innerHTML = `<div><strong>${u.name}</strong> <span style="color:#a1a1aa;font-size:.74rem">(@${k})</span></div><div class="ubtns">${btns}</div>`;
 
-function updateSelBtn() {
-  const cnt = document.querySelectorAll(".logchk:checked").length;
-  $("delSelBtn").style.display = cnt ? "inline-block" : "none";
-  $("delSelBtn").textContent = "Delete Selected (" + cnt + ")";
-}
+    if (!isPerm && isMaster()) {
+      row.querySelector(".adm-tog-btn").onclick = async () => {
+        if (isUAdm) {
+          await fbReq("admins/" + k, "DELETE");
+          addLog(`removed admin role from ${u.name}`);
+        } else {
+          await fbReq("admins", "PATCH", { [k]: true });
+          addLog(`promoted ${u.name} to Admin`);
+        }
+        await syncFast();
+        renderAdminPanel();
+      };
+      row.querySelector(".del-u-btn").onclick = async () => {
+        if (await askCenterConfirm("Permanently Wipe User?", `Delete ${u.name} along with ALL their photos, comments & chats?`)) {
+          await permanentlyWipeUser(k, u.name);
+          await syncFast();
+          await syncPics(true);
+          renderAdminPanel();
+        }
+      };
+    }
+    uBox.appendChild(row);
+  });
 
-async function openDash() {
-  $("accMenu").classList.remove("show"); $("admBg").classList.add("open");
-  $("delSelBtn").style.display = "none";
-  $("statGrid").innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#a1a1aa">Loading stats...</div>';
-  await getPasses();
-  const [uObj, stObj, lgObj] = await Promise.all([fetch(DB + "/users.json").then(r => r.json()), fetch(DB + "/stats.json").then(r => r.json()), fetch(DB + "/logs.json").then(r => r.json())]);
-  const users = uObj ? Object.entries(uObj) : [], admCount = users.filter(([, u]) => u.isAdmin).length;
-  const upCnt = Math.max((stObj && stObj.uploads) || 0, pics.length), delCnt = (stObj && stObj.deletes) || 0;
-  $("statGrid").innerHTML = `<div class="scard"><div class="snum">${users.length}</div><div class="slbl">Total Accounts</div></div><div class="scard"><div class="snum">${admCount}</div><div class="slbl">Total Admins</div></div><div class="scard"><div class="snum">${upCnt}</div><div class="slbl">Total Uploads</div></div><div class="scard"><div class="snum">${delCnt}</div><div class="slbl">Total Deletes</div></div>`;
-  $("ownerOnlyArea").innerHTML = isMaster() ? '<button type="button" class="save" style="width:100%;margin-bottom:12px;background:linear-gradient(135deg,#f59e0b,#b45309);color:#000" onclick="openOwnerMonitor()">View All User Chats (Permanent Admin Only)</button>' : "";
-  $("passArea").innerHTML = isMaster() ? `<div class="passbox"><input type="text" id="newPassIn" placeholder="Admin Pass (Current: ${admPass})"><button type="button" class="save" id="savePassBtn" style="padding:9px 14px">Save Admin Pass</button><input type="text" id="newOwnerPassIn" placeholder="Owner Pass (Current: ${masterPass})"><button type="button" class="pick" id="saveOwnerPassBtn" style="padding:9px 14px">Save Owner Pass</button></div>` : "";
-  if ($("savePassBtn")) $("savePassBtn").onclick = async () => {
-    const np = $("newPassIn").value.trim(); if (!np) return;
-    await fetch(DB + "/settings/admPass.json", { method: "PUT", body: JSON.stringify(np) });
-    admPass = np; await addLog("Password Changed", "ProXy CM updated Admin Password"); $("msg").textContent = "Admin Password updated!";
-  };
-  if ($("saveOwnerPassBtn")) $("saveOwnerPassBtn").onclick = async () => {
-    const np = $("newOwnerPassIn").value.trim(); if (!np) return;
-    await fetch(DB + "/settings/masterPass.json", { method: "PUT", body: JSON.stringify(np) });
-    masterPass = np; await addLog("Owner Pass Changed", "ProXy CM updated Owner Password"); $("msg").textContent = "Owner Password updated!";
-  };
-  $("uList").innerHTML = users.length ? users.map(([k, u]) => `<div class="uitem"><span>${u.isAdmin ? "[Admin] " : ""}<strong style="cursor:pointer;text-decoration:underline" onclick="$('admBg').classList.remove('open');openUserProfile('${k}')">${u.name}</strong> ${k === "proxy_cm" ? "(Permanent Admin)" : ""}</span><div class="ubtns">${k !== "proxy_cm" ? `<button type="button" class="pick" style="padding:4px 9px;font-size:.75rem" onclick="toggleAdm('${k}',${!u.isAdmin})">${u.isAdmin ? "Remove Admin" : "Make Admin"}</button><button type="button" class="save" style="padding:4px 9px;font-size:.75rem" onclick="delUser('${k}')">Delete</button>` : ""}</div></div>`).join("") : "No accounts yet.";
-  const logs = lgObj ? Object.entries(lgObj).reverse() : [];
-  $("lList").innerHTML = logs.length ? logs.map(([lk, l]) => `<div class="logitem"><div class="logleft"><input type="checkbox" class="logchk" value="${lk}" onchange="updateSelBtn()"><span><strong style="color:#fca5a5">[${l.act}]</strong> ${l.det} <span style="color:#a1a1aa">(${l.by})</span></span></div><span style="color:#71717a;font-size:.72rem;white-space:nowrap">${l.t}</span></div>`).join("") : "No logs recorded yet.";
-}
+  const lBox = $("lList");
+  lBox.innerHTML = "";
+  logEntries.forEach(([lk, lg]) => {
+    if (!lg) return;
+    const item = document.createElement("div");
+    item.className = "logitem";
+    item.innerHTML = `<div class="logleft">${isMaster() ? `<input type="checkbox" class="logchk" data-lk="${lk}">` : ''}<span>${lg.text || ""}</span></div><span style="color:#a1a1aa;font-size:.72rem">${lg.time || ""}</span>`;
+    lBox.appendChild(item);
+  });
 
-window.toggleAdm = async (k, st) => { await fetch(DB + "/users/" + k + "/isAdmin.json", { method: "PUT", body: JSON.stringify(st) }); await addLog(st ? "Admin Added" : "Admin Removed", k + " admin status set to " + st); openDash(); load(); };
-window.delUser = async k => {
-  if (!(await askCenterConfirm("Delete Account?", `Permanently delete user "${k}"?`))) return;
-  await fetch(DB + "/users/" + k + ".json", { method: "DELETE" }); await addLog("Account Deleted", "Deleted account: " + k); openDash(); load();
-};
-$("delSelBtn").onclick = async () => {
-  const keys = [...document.querySelectorAll(".logchk:checked")].map(c => c.value);
-  if (!keys.length || !(await askCenterConfirm("Delete Logs?", `Delete ${keys.length} selected log(s)?`))) return;
-  await Promise.all(keys.map(k => fetch(DB + "/logs/" + k + ".json", { method: "DELETE" }))); openDash();
-};
-$("clrLogsBtn").onclick = async () => {
-  if (!(await askCenterConfirm("Clear All Logs?", "Delete ALL activity logs permanently?"))) return;
-  await fetch(DB + "/logs.json", { method: "DELETE" }); openDash();
-};
-function hd(file, maxW = 1920) {
-  return new Promise(res => {
-    const img = new Image(), r = new FileReader();
-    r.onload = e => img.src = e.target.result;
-    img.onload = () => {
-      const s = Math.min(1, maxW / img.width), c = document.createElement("canvas");
-      c.width = img.width * s; c.height = img.height * s;
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      res(c.toDataURL("image/jpeg", 0.92));
+  if (isMaster()) {
+    $("clrLogsBtn").style.display = "inline-block";
+    $("clrLogsBtn").onclick = async () => {
+      if (await askCenterConfirm("Clear All Logs?", "Delete all activity logs?")) {
+        await fbReq("logs", "DELETE");
+        renderAdminPanel();
+      }
     };
-    r.readAsDataURL(file);
-  });
-}
-
-function readVideoData(file) {
-  return new Promise((res, rej) => {
-    if (file.size > 15 * 1024 * 1024) { rej("Video size must be under 15 MB!"); return; }
-    const r = new FileReader();
-    r.onload = e => res(e.target.result);
-    r.onerror = () => rej("Failed to read video file.");
-    r.readAsDataURL(file);
-  });
-}
-
-async function uploadPic() {
-  if (!user) return;
-  const f = $("fin").files.item(0);
-  if (!f) { $("msg").textContent = "Please choose a photo or video first!"; return; }
-  const isVid = f.type.startsWith("video/");
-  const title = prompt("Enter Title:", f.name.replace(/\.[^/.]+$/, "")) || (isVid ? "Untitled Video" : "Untitled Anime");
-  $("save").textContent = "Uploading...";
-  try {
-    const src = isVid ? await readVideoData(f) : await hd(f, 1920);
-    const uk = user.key || keyOf(user.name);
-    await fetch(DB + "/" + activePicNode + ".json", {
-      method: "POST",
-      body: JSON.stringify({ title, src, url: src, img: src, mediaType: isVid ? "video" : "image", author: user.name, authorKey: uk, likes: 0, pinned: false, ts: Date.now() })
-    });
-    await bumpStat("uploads");
-    await addLog(isVid ? "Video Uploaded" : "Photo Uploaded", `${user.name} uploaded "${title}"`);
-    $("save").textContent = "Upload Media";
-    $("msg").textContent = isVid ? "Video uploaded!" : "Photo uploaded in HD!";
-    await load();
-  } catch (err) {
-    $("save").textContent = "Upload Media";
-    $("msg").textContent = String(err);
-  }
-}
-
-window.togglePinPic = async k => {
-  const p = pics.find(x => x.k === k); if (!p || !isAdm()) return;
-  const nextPin = !p.it.pinned;
-  await fetch(DB + "/" + (p.node || activePicNode) + "/" + k + "/pinned.json", { method: "PUT", body: JSON.stringify(nextPin) });
-  await addLog(nextPin ? "Pinned Media" : "Unpinned Media", `${user.name} ${nextPin ? "pinned" : "unpinned"} "${p.it.title}"`);
-  load();
-};
-
-function renderCards(list, box, emptyMsg = "No media found!") {
-  if (!list.length) {
-    box.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#a1a1aa;padding:30px">${emptyMsg}</div>`;
-    return;
-  }
-
-  const sortedList = [...list].sort((a, b) => {
-    const pinA = a.it.pinned ? 1 : 0;
-    const pinB = b.it.pinned ? 1 : 0;
-    if (pinB !== pinA) return pinB - pinA;
-    const ukA = a.it.authorKey || keyOf(a.it.author || "proxy_cm");
-    const ukB = b.it.authorKey || keyOf(b.it.author || "proxy_cm");
-    const goldA = !!(adminMap[ukA] || ukA === "proxy_cm");
-    const goldB = !!(adminMap[ukB] || ukB === "proxy_cm");
-    return (goldB ? 1 : 0) - (goldA ? 1 : 0);
-  });
-
-  box.innerHTML = sortedList.map(({ k, it }) => {
-    const mediaSrc = getPicSrc(it);
-    const isVid = isVideoItem(it);
-    const uk = it.authorKey || keyOf(it.author || "proxy_cm");
-    const isAdminPost = !!(adminMap[uk] || uk === "proxy_cm");
-    const isGold = !!(isAdminPost || it.pinned);
-    const canEdit = isAdm() || (user && (user.key || keyOf(user.name)) === uk);
-    const liked = !!likedMap[k];
-    const cCount = it.comments ? Object.keys(it.comments).length : 0;
-    const badgeTxt = it.pinned ? "PINNED GOLD" : "ADMIN HD";
-    const mediaTag = isVid
-      ? `<video src="${mediaSrc}" muted playsinline preload="metadata" onclick="openPv('${k}')"></video><span class="vbadge">VIDEO</span>`
-      : `<img src="${mediaSrc}" alt="${it.title || 'Media'}" onclick="openPv('${k}')">`;
-    const menuHtml = canEdit
-      ? `<div class="menu" id="m_${k}">${isAdm() ? `<button type="button" style="color:#fbbf24" onclick="togglePinPic('${k}')">${it.pinned ? "Unpin Top" : "Pin to Gold Top"}</button>` : ""}<button type="button" onclick="renPic('${k}')">Rename</button><button type="button" style="color:#f87171" onclick="delPic('${k}')">Delete</button></div>`
-      : "";
-    return `<div class="card ${isGold ? "gold" : ""}">${isGold ? `<span class="gbadge">${badgeTxt}</span>` : ""}${mediaTag}<div class="info"><div class="title" onclick="openPv('${k}')">${it.title || "Untitled"}</div><div class="by-row"><span class="by ${isAdminPost ? "adm-by" : ""}" onclick="openUserProfile('${uk}')">${isAdminPost ? "[Admin] " : ""}${it.author || "ProXy CM"}</span><button type="button" class="card-msg-btn" onclick="openChatWith('${uk}')">DM</button></div><div class="social"><span class="${liked ? "liked" : ""}" onclick="toggleLike('${k}')">Like ${it.likes || 0}</span><span onclick="openPv('${k}')">Chat ${cCount}</span></div><div class="row"><button type="button" class="dl" onclick="dlPic('${k}')">${isVid ? "Download Video" : "Download HD"}</button>${canEdit ? `<button type="button" class="ed" onclick="toggleCardMenu(event,'${k}')">...</button>` : ""}</div></div>${menuHtml}</div>`;
-  }).join("");
-}
-function draw() {
-  const q = $("srch").value.trim().toLowerCase();
-  const filtered = q ? pics.filter(x => (x.it.title || "").toLowerCase().includes(q) || (x.it.author || "").toLowerCase().includes(q)) : pics;
-  renderCards(filtered, $("grid"), "No photos or videos uploaded yet!");
-  if (q) {
-    const matched = Object.entries(usersMap).filter(([k, u]) => (u.name || "").toLowerCase().includes(q) || k.includes(q));
-    $("srchUsers").innerHTML = matched.map(([k, u]) => {
-      const isA = !!(u.isAdmin || k === "proxy_cm");
-      const avHtml = u.pfp ? `<img src="${u.pfp}" alt="${u.name || k}">` : `<div class="u-card-init">${(u.name || k).charAt(0).toUpperCase()}</div>`;
-      return `<div class="u-card-lg"><div class="u-card-left" onclick="openUserProfile('${k}')">${avHtml}<div class="u-card-info"><div class="u-card-name">${u.name || k}</div><div class="u-card-role">${isA ? "Admin" : "Vault Member"} - Tap to open profile</div></div></div><button type="button" class="u-dm-mini" onclick="openChatWith('${k}')">Message</button></div>`;
-    }).join("");
+    lBox.onchange = () => {
+      const checked = lBox.querySelectorAll(".logchk:checked").length;
+      $("delSelBtn").style.display = checked ? "inline-block" : "none";
+    };
+    $("delSelBtn").onclick = async () => {
+      const chks = lBox.querySelectorAll(".logchk:checked");
+      for (const c of chks) await fbReq("logs/" + c.dataset.lk, "DELETE");
+      $("delSelBtn").style.display = "none";
+      renderAdminPanel();
+    };
   } else {
-    $("srchUsers").innerHTML = "";
+    $("clrLogsBtn").style.display = "none";
+    $("delSelBtn").style.display = "none";
   }
 }
 
-window.toggleCardMenu = (e, k) => {
-  e.stopPropagation();
-  document.querySelectorAll(".menu").forEach(m => { if (m.id !== "m_" + k) m.classList.remove("show"); });
-  const el = $("m_" + k);
-  if (el) el.classList.toggle("show");
-};
+document.addEventListener("click", () => {
+  $("accMenu").classList.remove("show");
+  document.querySelectorAll(".menu").forEach(m => m.classList.remove("show"));
+});
 
-window.dlPic = k => {
-  const p = pics.find(x => x.k === k); if (!p) return;
-  const isVid = isVideoItem(p.it);
-  const a = document.createElement("a");
-  a.href = getPicSrc(p.it);
-  a.download = (p.it.title || "ProxyCM_Vault") + (isVid ? ".mp4" : ".jpg");
-  a.click();
-};
-
-window.renPic = async k => {
-  const p = pics.find(x => x.k === k); if (!p) return;
-  const nt = prompt("New Title:", p.it.title);
-  if (!nt || !nt.trim()) return;
-  await fetch(DB + "/" + (p.node || activePicNode) + "/" + k + "/title.json", { method: "PUT", body: JSON.stringify(nt.trim()) });
-  await addLog("Renamed Media", `Renamed to "${nt.trim()}"`);
-  load();
-};
-
-window.delPic = async k => {
-  const p = pics.find(x => x.k === k); if (!p) return;
-  if (!(await askCenterConfirm("Delete Media?", `Permanently delete "${p.it.title || "this item"}"?`))) return;
-  await fetch(DB + "/" + (p.node || activePicNode) + "/" + k + ".json", { method: "DELETE" });
-  await bumpStat("deletes");
-  await addLog("Media Deleted", `Deleted "${p.it.title}"`);
-  load();
-};
-
-window.toggleLike = async k => {
-  const p = pics.find(x => x.k === k); if (!p) return;
-  const isLiked = !!likedMap[k];
-  const next = Math.max(0, (p.it.likes || 0) + (isLiked ? -1 : 1));
-  if (isLiked) delete likedMap[k]; else likedMap[k] = true;
-  localStorage.setItem("pcm_likes", JSON.stringify(likedMap));
-  await fetch(DB + "/" + (p.node || activePicNode) + "/" + k + "/likes.json", { method: "PUT", body: JSON.stringify(next) });
-  await load();
-  if (activeKey === k) openPv(k);
-};
-
-window.openPv = k => {
-  const p = pics.find(x => x.k === k); if (!p) return;
-  activeKey = k;
-  const uk = p.it.authorKey || keyOf(p.it.author || "proxy_cm");
-  const mediaSrc = getPicSrc(p.it);
-  const isVid = isVideoItem(p.it);
-  $("pvMediaWrap").innerHTML = isVid ? `<video src="${mediaSrc}" controls autoplay playsinline></video>` : `<img src="${mediaSrc}" alt="Preview">`;
-  $("pvTitle").textContent = p.it.title || "Untitled";
-  $("pvBy").textContent = "By " + (p.it.author || "ProXy CM");
-  $("pvBy").onclick = () => openUserProfile(uk);
-  $("pvLikeBtn").textContent = (likedMap[k] ? "Liked (" : "Like (") + (p.it.likes || 0) + ")";
-  $("pvLikeBtn").onclick = () => toggleLike(k);
-  $("pvDlBtn").textContent = isVid ? "Download Video" : "Download HD";
-  $("pvDlBtn").onclick = () => dlPic(k);
-  const cmts = p.it.comments ? Object.entries(p.it.comments) : [];
-  $("cmtList").innerHTML = cmts.length
-    ? cmts.map(([ck, c]) => `<div class="cmt-item"><div><strong style="color:#fca5a5">${c.by}:</strong> ${c.txt}</div>${isAdm() ? `<span style="color:#f87171;cursor:pointer" onclick="delCmt('${k}','${ck}')">X</span>` : ""}</div>`).join("")
-    : '<div style="color:#71717a;font-size:.8rem">No comments yet.</div>';
-  $("pvBg").classList.add("open");
-};
-
-window.delCmt = async (pk, ck) => {
-  const p = pics.find(x => x.k === pk);
-  await fetch(DB + "/" + ((p && p.node) || activePicNode) + "/" + pk + "/comments/" + ck + ".json", { method: "DELETE" });
-  await load();
-  openPv(pk);
-};
-
-$("cmtSend").onclick = async () => {
-  if (!activeKey) return;
-  const txt = $("cmtIn").value.trim();
-  if (!txt) return;
-  const p = pics.find(x => x.k === activeKey);
-  const by = user ? user.name : "Guest";
-  await fetch(DB + "/" + ((p && p.node) || activePicNode) + "/" + activeKey + "/comments.json", { method: "POST", body: JSON.stringify({ by, txt }) });
-  $("cmtIn").value = "";
-  await load();
-  openPv(activeKey);
-};
-
-async function load() {
-  const candidateNodes = ["pics", "images", "vault", "photos", "posts", "uploads"];
-  const [uObj, dObj, sObj, ...nodeResults] = await Promise.all([
-    fetch(DB + "/users.json").then(r => r.json()).catch(() => null),
-    fetch(DB + "/dms.json").then(r => r.json()).catch(() => null),
-    fetch(DB + "/settings.json").then(r => r.json()).catch(() => null),
-    ...candidateNodes.map(n => fetch(DB + "/" + n + ".json").then(r => r.json()).catch(() => null))
+async function syncFast() {
+  const [uData, aData, dData] = await Promise.all([
+    fbReq("users"),
+    fbReq("admins"),
+    fbReq("dms")
   ]);
 
-  usersMap = uObj || {};
-  dmMap = dObj || {};
-  adminMap = { proxy_cm: true };
-  Object.entries(usersMap).forEach(([k, u]) => { if (u && u.isAdmin) adminMap[k] = true; });
-  if (sObj && sObj.sitePfp) $("pfp").src = sObj.sitePfp;
-  else if (usersMap.proxy_cm && usersMap.proxy_cm.pfp) $("pfp").src = usersMap.proxy_cm.pfp;
+  if (uData && typeof uData === "object") {
+    usersMap = uData;
+    try { localStorage.setItem("pcm_cache_users", JSON.stringify(usersMap)); } catch (e) {}
+    if (usersMap.proxy_cm && usersMap.proxy_cm.pfp) $("pfp").src = usersMap.proxy_cm.pfp;
+  }
+  if (aData && typeof aData === "object") {
+    adminMap = { ...aData, proxy_cm: true };
+    try { localStorage.setItem("pcm_cache_admins", JSON.stringify(adminMap)); } catch (e) {}
+  }
+  dmMap = (dData && typeof dData === "object") ? dData : {};
 
-  let allFoundPics = [];
-  nodeResults.forEach((nodeVal, idx) => {
-    const nodeName = candidateNodes[idx];
-    if (nodeVal && typeof nodeVal === "object" && !nodeVal.error) {
-      Object.entries(nodeVal).forEach(([k, it]) => {
-        if (it && typeof it === "object" && getPicSrc(it)) {
-          activePicNode = nodeName;
-          allFoundPics.push({ k, it, node: nodeName });
-        }
-      });
+  if (user) {
+    const myKey = user.key || keyOf(user.name);
+    if (myKey !== "proxy_cm" && uData && !usersMap[myKey]) {
+      logoutUser();
+      return;
     }
-  });
+    user.isAdmin = !!(adminMap[myKey] || myKey === "proxy_cm");
+    localStorage.setItem("pcm_user", JSON.stringify(user));
+  }
 
-  pics = allFoundPics.reverse();
-  syncUI();
-  draw();
-  if (viewingUserKey) renderProfile(viewingUserKey);
-  if ($("dmBg").classList.contains("open")) { await markThreadRead(activeChatPeer); renderChatUI(); }
-  if ($("ownerMonitorBg").classList.contains("open")) renderOwnerMonitor();
+  renderHeader();
+  updateDmBadge();
+  if ($("dmBg").classList.contains("open")) {
+    if (activeChatPeer) await markThreadAsSeen(activeChatPeer);
+    renderChatThreads();
+    renderChatMessages();
+  }
 }
 
-setInterval(() => { if (user) load(); }, 7000);
-$("accBtn").onclick = e => { e.stopPropagation(); if (user) $("accMenu").classList.toggle("show"); else { $("mErr").textContent = ""; $("mbg").classList.add("open"); } };
-$("clsM").onclick = () => $("mbg").classList.remove("open");
-$("clsAdm").onclick = () => $("admBg").classList.remove("open");
-$("clsPv").onclick = () => { $("pvMediaWrap").innerHTML = ""; $("pvBg").classList.remove("open"); activeKey = null; };
-$("backHomeBtn").onclick = () => showView(null);
-$("srch").oninput = draw;
-document.onclick = () => { $("accMenu").classList.remove("show"); document.querySelectorAll(".menu").forEach(m => m.classList.remove("show")); };
+async function syncPics(forceRender = false) {
+  if (isFetchingPics) return;
+  isFetchingPics = true;
+  try {
+    const nodesToCheck = (detectedPicNodes && detectedPicNodes.length) ? detectedPicNodes : PIC_CANDIDATES;
+    const results = await Promise.all(nodesToCheck.map(n => fbReq(n)));
+    const foundNodes = [];
+    const merged = [];
 
-load();
+    results.forEach((data, idx) => {
+      const nodeName = nodesToCheck[idx];
+      if (data && typeof data === "object") {
+        let hasValid = false;
+        Object.entries(data).forEach(([k, v]) => {
+          const s = getPicSrc(v);
+          if (v && typeof v === "object" && s && !isVideoData(s)) {
+            hasValid = true;
+            merged.push({ ...v, key: k, _node: nodeName });
+          }
+        });
+        if (hasValid) foundNodes.push(nodeName);
+      }
+    });
+
+    if (foundNodes.length) {
+      detectedPicNodes = foundNodes;
+      localStorage.setItem("pcm_pic_nodes", JSON.stringify(foundNodes));
+    } else if (detectedPicNodes) {
+      detectedPicNodes = null;
+      localStorage.removeItem("pcm_pic_nodes");
+    }
+
+    merged.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    const newHash = merged.map(p => `${p.key}:${p.title}:${p.likes || 0}:${p.comments ? Object.keys(p.comments).length : 0}`).join("|");
+
+    if (forceRender || newHash !== lastPicsHash) {
+      lastPicsHash = newHash;
+      pics = merged;
+      try { localStorage.setItem("pcm_cache_pics", JSON.stringify(pics.slice(0, 30))); } catch (e) {}
+      if (viewingUserKey) openProfile(viewingUserKey);
+      else renderGrid();
+    }
+  } finally {
+    isFetchingPics = false;
+  }
+}
+
+renderHeader();
+if (pics.length) renderGrid();
+pingPresence();
+syncFast().then(() => syncPics(true));
+setInterval(syncFast, 3000);
+setInterval(() => syncPics(false), 12000);
 </script>
 </body>
 </html>
